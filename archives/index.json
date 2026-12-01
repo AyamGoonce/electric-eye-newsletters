@@ -45,6 +45,11 @@
     ],
     "monthly": [
       {
+        "identifier": "2026-11",
+        "path": "monthly/2026-11.html",
+        "label": "November 2026"
+      },
+      {
         "identifier": "2026-10",
         "path": "monthly/2026-10.html",
         "label": "October 2026"
