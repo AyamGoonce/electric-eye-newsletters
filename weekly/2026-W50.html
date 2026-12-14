@@ -1,0 +1,1102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Electric Eye — 2026-W50 Newsletter</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #111114;
+      --panel: #1b1b20;
+      --line: #35353d;
+      --text: #f0f0f1;
+      --muted: #aaaaaf;
+      --accent: #d82323;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.6 Arial, Helvetica, sans-serif;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:hover { color: var(--accent); }
+    .ee-wrapper { max-width: 1140px; margin: auto; padding: 30px 24px 90px; }
+    .ee-header {
+      text-align: center;
+      padding: 65px 20px 55px;
+      border-bottom: 1px solid var(--line);
+    }
+    .ee-brand {
+      display: inline-block;
+      color: var(--text);
+      text-transform: uppercase;
+      font-size: clamp(42px, 8vw, 92px);
+      font-weight: 900;
+      letter-spacing: -.06em;
+      line-height: 1;
+    }
+    .ee-kicker {
+      color: var(--accent);
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      margin-top: 26px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .ee-header h1 { font-size: clamp(26px, 4vw, 46px); margin: 10px 0; }
+    .ee-header p { color: var(--muted); margin: 0; }
+    .ee-socials {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      margin-top: 24px;
+    }
+    .ee-socials a {
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+    }
+    .ee-socials a:hover { color: var(--accent); }
+    .ee-socials svg {
+      width: 25px;
+      height: 25px;
+      fill: currentColor;
+    }
+    .ee-forum {
+      text-align: center;
+      margin-top: 65px;
+      padding: 25px 15px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      font-size: 18px;
+      font-weight: bold;
+    }
+    .ee-forum a { color: var(--accent); }
+    .ee-section { padding-top: 55px; }
+    .ee-section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 15px;
+      border-bottom: 2px solid var(--accent);
+      margin-bottom: 25px;
+    }
+    .ee-section-heading h2 { font-size: 28px; margin: 0 0 12px; }
+    .ee-section-heading span { color: var(--muted); font-size: 13px; }
+    .ee-article-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .ee-article {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      height: 100%;
+      overflow: hidden;
+    }
+    .ee-article-image {
+      display: block;
+      aspect-ratio: 3 / 2;
+      background: #29292f;
+      overflow: hidden;
+    }
+    .ee-article-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .ee-article-body { padding: 13px; }
+    .ee-date {
+      color: var(--accent);
+      font-size: 12px;
+      letter-spacing: .08em;
+      margin-bottom: 9px;
+    }
+    .ee-article h3 { font-size: 16px; line-height: 1.35; margin: 0 0 8px; }
+    .ee-article p { color: #c6c6ca; font-size: 12px; line-height: 1.5; margin: 0 0 12px; }
+    .ee-read { color: var(--accent); font-size: 13px; font-weight: bold; }
+    .ee-extra { display: none; }
+    .ee-expand {
+      display: block;
+      margin: 28px auto 0;
+      color: var(--accent);
+      background: transparent;
+      border: 1px solid var(--accent);
+      padding: 12px 28px;
+      cursor: pointer;
+      font: inherit;
+    }
+    .ee-expand:hover { background: var(--accent); color: #111; }
+    .ee-intro { color: var(--muted); }
+    .ee-concert-list { list-style: none; padding: 0; }
+    .ee-concert {
+      display: grid;
+      grid-template-columns: 110px minmax(0, 1fr) 70px;
+      align-items: center;
+      gap: 18px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .ee-concert time { color: var(--accent); font-size: 13px; }
+    .ee-concert small { display: block; color: var(--muted); }
+    .ee-calendar-link { color: var(--accent); font-size: 13px; text-align: right; }
+    .ee-calendar-footer { margin-top: 30px; color: var(--accent); }
+    .ee-footer {
+      text-align: center;
+      margin-top: 70px;
+      padding-top: 25px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+    }
+    @media (min-width: 681px) and (max-width: 950px) {
+      .ee-article-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 680px) {
+      .ee-wrapper { padding: 15px 15px 60px; }
+      .ee-header { padding: 40px 10px; }
+      .ee-article-grid { grid-template-columns: 1fr; }
+      .ee-section-heading h2 { font-size: 23px; }
+      .ee-concert { grid-template-columns: 85px minmax(0, 1fr); }
+      .ee-calendar-link { display: none; }
+    }
+    </style>
+</head>
+<body>
+  <main class="ee-wrapper">
+    <header class="ee-header">
+      <a class="ee-brand" href="https://www.electriceyerock.com/" aria-label="Electric Eye homepage">Electric Eye</a>
+      <div class="ee-kicker">Weekly Newsletter</div>
+      <h1>2026-W50</h1>
+      <p>Concerts, reviews, interviews, news and playlists.</p>
+      <nav class="ee-socials" aria-label="Electric Eye social media">
+        <a href="https://www.facebook.com/ElectricEyeRock/"
+           aria-label="Electric Eye on Facebook"
+           title="Facebook" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.51 1.49-3.9 3.77-3.9 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.77l-.44 2.89h-2.33v6.99A10 10 0 0 0 22 12Z"/>
+          </svg>
+        </a>
+        <a href="https://www.instagram.com/electric_eye_photo/"
+           aria-label="Electric Eye on Instagram"
+           title="Instagram" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5"
+                  fill="none" stroke="currentColor" stroke-width="2"/>
+            <circle cx="12" cy="12" r="4.5"
+                    fill="none" stroke="currentColor" stroke-width="2"/>
+            <circle cx="18" cy="6" r="1.2"/>
+          </svg>
+        </a>
+      </nav>
+    </header>
+    
+    <section class="ee-section">
+      <div class="ee-section-heading">
+        <h2><a href="https://www.electriceyerock.com/p/concert-photos-reviews.html">Concert Reviews</a></h2>
+        <span>3 articles</span>
+      </div>
+      <div class="ee-article-grid"><div class="ee-entry">
+    <article class="ee-article">
+      <a class="ee-article-image" href="https://www.electriceyerock.com/2026/12/the-sheepdogs-trabendo-paris-december.html">
+        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgBoCcE2ZwxODmGIwlxVr8qB9Tb79pz3KvbP7QtS_d35b6JnowFcOuZcWyYRJKmtG8s9d6vOCD-DZoeX2EjnJ-7no95rT5UkaoSZeHW_GgKL3ZprJie8GfiF3bbjgvGeovn_ZQg7Wh3IvDRHWogga2kfZwBlluh2wd6SVPGRtMGVLPi4j7Cm-nK5LOu6ro/w1200-h800/The%20Sheepdogs%202%2020261210TrabendoParis%2019_25.JPG" alt="" loading="lazy">
+      </a>
+      <div class="ee-article-body">
+        <div class="ee-date">2026-12-09</div>
+        <h3><a href="https://www.electriceyerock.com/2026/12/the-sheepdogs-trabendo-paris-december.html">The Sheepdogs @ Trabendo, Paris - December 9th, 2026</a></h3>
+        <p>With their sublime harmonies (both vocal and guitaristic), infectious songs, clever arrangements and enough riffs and solos to satiate even the most demanding Classic Rock enthusiast, The Sheepdogs are quite simply the best Southern Rock band since The Allman Brothers Band. The fact that they come…</p>
+        <a class="ee-read" href="https://www.electriceyerock.com/2026/12/the-sheepdogs-trabendo-paris-december.html">Read article →</a>
+      </div>
+    </article>
+    </div><div class="ee-entry">
+    <article class="ee-article">
+      <a class="ee-article-image" href="https://www.electriceyerock.com/2026/12/steve-hill-trabendo-paris-december-9th.html">
+        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiN4QV1_PdqHhWhOOgiqdNO4Rjxl27ePK6KwMzp-_pWd_kHDecPIyqC0k8Ld9nu7-1ZEMWwB5s2JE3NihLQI4Vk-4_lt1EPdD_QrrY8rWnqj8KyPTn7P1WuuNgzBbYslelWrdZyDYFL_LtXgriActXlFBYiP4T7C0fEMGHyrHAT5fKgrEA12JlgMRE2LSA/w1200-h800/Steve%20Hill20261210TrabendoParis%2019_22.JPG" alt="" loading="lazy">
+      </a>
+      <div class="ee-article-body">
+        <div class="ee-date">2026-12-09</div>
+        <h3><a href="https://www.electriceyerock.com/2026/12/steve-hill-trabendo-paris-december-9th.html">Steve Hill @ Trabendo, Paris - December 9th, 2026</a></h3>
+        <p>If there&#x27;s one thing the world needs, it&#x27;s more Heavy Blues Rock guitar heroes. I, for one, just can&#x27;t get enough of them. With his muscular approach to the form, Steve Hill conjures up the ghosts of Rory Gallagher and Gary Moore, while his more psychedelic excursions bring to mind fellow Canadian…</p>
+        <a class="ee-read" href="https://www.electriceyerock.com/2026/12/steve-hill-trabendo-paris-december-9th.html">Read article →</a>
+      </div>
+    </article>
+    </div><div class="ee-entry">
+    <article class="ee-article">
+      <a class="ee-article-image" href="https://www.electriceyerock.com/2026/12/renaud-dedicaces-fnac-bercy-village.html">
+        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhkw-eXhxlkp6edz-iME6qchg6mnidlsQugD_LrYcoGnWxwrBy9VXj30JHNID91K0Fr9OU5xNgwMSjnsdGKX2eYAfU20tl41wAfFuPs_zNLGM8NuiWQbllTD2ALXTAPND7LNvclrBodDpCDBojhG4PJ5NLUFhDa9gT6celTXW2jYhgWhG7IXr-YemYKdH8/w1200-h800/Renaud%20De%CC%81dicace20261208Fnac%20BercyParis%2012_2.JPG" alt="" loading="lazy">
+      </a>
+      <div class="ee-article-body">
+        <div class="ee-date">2026-12-08</div>
+        <h3><a href="https://www.electriceyerock.com/2026/12/renaud-dedicaces-fnac-bercy-village.html">Renaud (dédicaces) @ FNAC Bercy Village, Paris - 8 décembre, 2026</a></h3>
+        <p>Le chanteur énervant s’est prêté de (plus ou moins) bonne grâce au jeu de la séance de dédicaces à l’occasion de la sortie de son album Renaud et ses invités (Live au Zénith de Paris, 2026). Plus de deux heures durant, il a patiemment signé ce que ses fans lui présentaient (dans les limites du…</p>
+        <a class="ee-read" href="https://www.electriceyerock.com/2026/12/renaud-dedicaces-fnac-bercy-village.html">Read article →</a>
+      </div>
+    </article>
+    </div></div>
+      
+    </section>
+    
+    <section class="ee-section">
+      <div class="ee-section-heading">
+        <h2><a href="https://www.electriceyerock.com/p/album-reviews.html">Album Reviews</a></h2>
+        <span>1 articles</span>
+      </div>
+      <div class="ee-article-grid"><div class="ee-entry">
+    <article class="ee-article">
+      <a class="ee-article-image" href="https://www.electriceyerock.com/2026/12/album-review-power-of-3-orianthi-cindy.html">
+        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgYzlzknmZS3EVtcd7NsQecrY2Lx8LclIzo28XdQxqK9wfQifTasTlnwXrR0m9Td-A5r1G7JKTNhJfJAmi7PsK7MrfRmmtSEh-boLUhTVxLensXVQXyu1d5ftQiBu078_DPxn3YaZaVwhTb-2C2kXV5xAOOj8z7mbYhpTDzUOTg9RIrwfSoITMFa7LRaT8/w1200-h800/TPo3.jpg" alt="" loading="lazy">
+      </a>
+      <div class="ee-article-body">
+        <div class="ee-date">2026-12-09</div>
+        <h3><a href="https://www.electriceyerock.com/2026/12/album-review-power-of-3-orianthi-cindy.html">Album Review: The Power of 3 (Orianthi, Cindy Blackman Santana, Rhonda Smith) - The Power of 3</a></h3>
+        <p>The name says it all. The Power of 3, bringing together guitarist and vocalist Orianthi, bassist Rhonda Smith and drummer Cindy Blackman Santana, is an attempt to revive the heavy blues-rock power trio of the late sixties and early seventies, updating its sound for contemporary audiences.…</p>
+        <a class="ee-read" href="https://www.electriceyerock.com/2026/12/album-review-power-of-3-orianthi-cindy.html">Read article →</a>
+      </div>
+    </article>
+    </div></div>
+      
+    </section>
+    
+    <section class="ee-section">
+      <div class="ee-section-heading">
+        <h2><a href="https://www.electriceyerock.com/p/interviews.html">Interviews</a></h2>
+        <span>1 articles</span>
+      </div>
+      <div class="ee-article-grid"><div class="ee-entry">
+    <article class="ee-article">
+      <a class="ee-article-image" href="https://www.electriceyerock.com/2026/12/the-darts-conversation-with-nicole.html">
+        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiknxjER5IervKZozOL9JHA6UljFB-viUfrSwyjM_rNTH7WS5GfQFkD10WbA4qARF97wwvR5yPjG7o67ijmvX7_ZvmwgT2P7142Y_TfT0JAkbabuCNiraB3cyhhMmleczgnl7kLUC5InuDkzL4EVxXlWOR8Bxe36hu9mGOovI7oeOANmM9L0UaBP6jvokk/w1200-h800/The%20Darts%20-%20Nicole%20INTW20261206La%20Dame%20de%20CantonParis.JPG" alt="" loading="lazy">
+      </a>
+      <div class="ee-article-body">
+        <div class="ee-date">2026-12-07</div>
+        <h3><a href="https://www.electriceyerock.com/2026/12/the-darts-conversation-with-nicole.html">The Darts - A Conversation with Nicole Laurenne (Video Interview)</a></h3>
+        <p>{ &quot;@context&quot;: &quot;https://schema.org&quot;, &quot;@type&quot;: &quot;VideoObject&quot;, &quot;@id&quot;: &quot;https://www.youtube.com/watch?v=MXRT6CtCBkI&quot;, &quot;name&quot;: &quot;The Darts – A Conversation with Nicole Laurenne (Video Interview)&quot;, &quot;description&quot;: &quot;Electric Eye interviews Nicole Laurenne of The Darts before their concert at La Dame de…</p>
+        <a class="ee-read" href="https://www.electriceyerock.com/2026/12/the-darts-conversation-with-nicole.html">Read article →</a>
+      </div>
+    </article>
+    </div></div>
+      
+    </section>
+    
+    <section class="ee-section">
+      <div class="ee-section-heading">
+        <h2><a href="https://www.electriceyerock.com/p/news.html">News</a></h2>
+        <span>8 articles</span>
+      </div>
+      <div class="ee-article-grid"><div class="ee-entry">
+    <article class="ee-article">
+      <a class="ee-article-image" href="https://www.electriceyerock.com/2026/12/bid-on-slashs-guitars.html">
+        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg6XY61tVK4YytOPRZSpHGUSR4RVXnl84qQl_mzFRPzGN3xQcICWGryla3m6mcAjtU2YE7UArhT1Psv0UTnEfypvRj9_4ls0OZtNUzZRqv4QHQvc_YujNHzM5MnAm-ea1LRr4Ax4Y41dWI/w1200-h800/SlashAugust2016.jpg" alt="" loading="lazy">
+      </a>
+      <div class="ee-article-body">
+        <div class="ee-date">2026-12-12</div>
+        <h3><a href="https://www.electriceyerock.com/2026/12/bid-on-slashs-guitars.html">Bid on Slash&#x27;s Guitars!</a></h3>
+        <p>Slash is opening up his personal guitar collection for a charitable cause, putting fifteen signed, stage-played and collectible instruments up for auction as part of the Strings of Impact campaign. Among the highlights are a 1976 Gibson Les Paul Standard used for live performances of “Slither” with…</p>
+        <a class="ee-read" href="https://www.electriceyerock.com/2026/12/bid-on-slashs-guitars.html">Read article →</a>
+      </div>
+    </article>
+    </div><div class="ee-entry">
+    <article class="ee-article">
+      <a class="ee-article-image" href="https://www.electriceyerock.com/2026/12/bring-me-horizon-and-osamason-go-super.html">
+        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi0FPH_95K-GchjRmtzZo_J2xKav-M1irmTAtYcvnb69WJsMKZmGgG0RlDYCmf1kQtXjOf1BxFgaZlY2aAs_db39AEbwIHKPnQKsesYriPm9ufBYLJ94jjlhnLf12dhxNSdbA2VcTU2ePc5Jg0vIGe6ZMx32HlH_2kzH4qhBZCvq7FTr_mnBe01uJWTk2M/w1200-h800/Bring%2520Me%2520The%2520Horizon%252002070623BercyParis_13.JPG" alt="" loading="lazy">
+      </a>
+      <div class="ee-article-body">
+        <div class="ee-date">2026-12-11</div>
+        <h3><a href="https://www.electriceyerock.com/2026/12/bring-me-horizon-and-osamason-go-super.html">Bring Me The Horizon and OsamaSon Go Super Sonic</a></h3>
+        <p>/* ================================================== SONIC 4 — APPLE MUSIC PLAYERS Row 1: Bring Me The Horizon | OsamaSon Row 2: Single promotional banner ================================================== */.ee-sonic-apple { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap…</p>
+        <a class="ee-read" href="https://www.electriceyerock.com/2026/12/bring-me-horizon-and-osamason-go-super.html">Read article →</a>
+      </div>
+    </article>
+    </div><div class="ee-entry">
+    <article class="ee-article">
+      <a class="ee-article-image" href="https://www.electriceyerock.com/2026/12/cannibal-corpse-and-deicide-at-lolympia.html">
+        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj0pCLVhgXS1x4tEqpK4FYMXmtCln765x7UQ9xyb1s5mUS410ydHRtx5g2H0MNSEm26P7yJQR-QgXYswy9Ez0OIWJbPOwWat_kU2RohrnP8-lS5d2k8ivqH-OtCIVqpEyLWzXIwerXhgfWLqOlyE5I9LJmatyyRAURshqJpDWfRVIAo_3orwnGR5Q2KgDM/w1200-h800/Cannibal%20Corpse22_03_2023E%CC%81lyse%CC%81e-MontmartreParis%2018_115.jpg" alt="" loading="lazy">
+      </a>
+      <div class="ee-article-body">
+        <div class="ee-date">2026-12-11</div>
+        <h3><a href="https://www.electriceyerock.com/2026/12/cannibal-corpse-and-deicide-at-lolympia.html">Cannibal Corpse and Deicide at L’Olympia: A Night of Death and Blasphemy</a></h3>
+        <p>/* ================================================== CANNIBAL CORPSE — APPLE MUSIC PLAYERS Row 1: Cannibal Corpse | Deicide Row 2: Single promotional banner ================================================== */.ee-cc-apple { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap…</p>
+        <a class="ee-read" href="https://www.electriceyerock.com/2026/12/cannibal-corpse-and-deicide-at-lolympia.html">Read article →</a>
+      </div>
+    </article>
+    </div><div class="ee-entry">
+    <article class="ee-article">
+      <a class="ee-article-image" href="https://www.electriceyerock.com/2026/12/the-darts-enter-2027-kicking-and.html">
+        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjtPamGCJyuwhr3heLTqW9LHdJg49AJNRxFmI8cRzufqW0PbhAnBioGWe4it28dneh0bzvZJxYJtX3lpQs0qMRdFbY_T9M_LuqmaGZV6o_q-EmQ7akGvx77fEg3ecfG8RAhG42uQcc6BHmoG_q4GtMlGWMaz2jSl8voS-_TuA-UTZhtcUt91VSuBeUSKek/w1200-h800/The%20Darts%20Pose20261207La%20Dame%20de%20CantonParis_2.JPG" alt="" loading="lazy">
+      </a>
+      <div class="ee-article-body">
+        <div class="ee-date">2026-12-11</div>
+        <h3><a href="https://www.electriceyerock.com/2026/12/the-darts-enter-2027-kicking-and.html">The Darts Enter 2027 Kicking And Screaming</a></h3>
+        <p>Less than a week after bringing their extensive Halloween Love Songs world tour to a close at La Dame de Canton in Paris on December 6, American garage-punk quartet The Darts have officially announced their next studio album, Kicking And Screaming, due February 19, 2027 via Adrenalin Fix Music.…</p>
+        <a class="ee-read" href="https://www.electriceyerock.com/2026/12/the-darts-enter-2027-kicking-and.html">Read article →</a>
+      </div>
+    </article>
+    </div><div class="ee-entry">
+    <article class="ee-article">
+      <a class="ee-article-image" href="https://www.electriceyerock.com/2026/12/agnostic-front-new-york-hardcore.html">
+        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgDioGn1WjwJRQJg6BIkGJp0qYJAw6AIAO09DpnAjsXPuWC628c2hyGV4NFNjqDZc1dgC215boVJ1HjTZRHjn-tkwKCiBo1VK0lIdQJdYeHsgpWQpJgFizAeL737szGsZeDCrVmLSS8FVOb1FIjJFEgww-3SYJ98KmmlXTyOp9a_XdfMt16Ffe5oEcN7rA/w1200-h800/Agnostic%20Front%200120260216Le%20ForumVaure%CC%81al_8.jpg" alt="" loading="lazy">
+      </a>
+      <div class="ee-article-body">
+        <div class="ee-date">2026-12-10</div>
+        <h3><a href="https://www.electriceyerock.com/2026/12/agnostic-front-new-york-hardcore.html">Agnostic Front: New York Hardcore Returns to Vauréal</a></h3>
+        <p>On their way to Hellfest, where they are scheduled to perform the following day, New York hardcore pioneers Agnostic Front and Murphy’s Law will stop at Le Forum in Vauréal on June 17, 2027. For Agnostic Front, this marks a return to a familiar venue, having previously played there in June 2022 and…</p>
+        <a class="ee-read" href="https://www.electriceyerock.com/2026/12/agnostic-front-new-york-hardcore.html">Read article →</a>
+      </div>
+    </article>
+    </div><div class="ee-entry">
+    <article class="ee-article">
+      <a class="ee-article-image" href="https://www.electriceyerock.com/2026/12/fantastic-negrito-alive-and-back-at-la.html">
+        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgtqcOODjBvg0qDZhHLxybj3yNcR9jToLWRV16fkvpEXtQ4TJ9DL9R2ULRFRO8CLK5qpw9Vh0Vzo6MRgEA2vTfw_4puwZp0ypaSbEHeF6Q85T9lwk6HMRuCbvd1Bh5tboz9YUxchAdqSfM8Cbp5Qec8n2S_FrvEeWg1pV5M_-GYRK8S3PXHTRvn4EJk-RI/w1200-h800/Fantastic%20Negrito161124La%20Cigale%20Paris%2018_66.jpg" alt="" loading="lazy">
+      </a>
+      <div class="ee-article-body">
+        <div class="ee-date">2026-12-09</div>
+        <h3><a href="https://www.electriceyerock.com/2026/12/fantastic-negrito-alive-and-back-at-la.html">Fantastic Negrito: Alive and Back at La Cigale</a></h3>
+        <p>Fantastic Negrito returns to La Cigale on November 6, 2027, three years after his previous appearance at the Parisian venue. The Oakland-based singer, guitarist and songwriter released his first live album, Alive!, in July 2026 via his own Storefront Records label. Recorded at various venues across…</p>
+        <a class="ee-read" href="https://www.electriceyerock.com/2026/12/fantastic-negrito-alive-and-back-at-la.html">Read article →</a>
+      </div>
+    </article>
+    </div><div class="ee-entry">
+    <article class="ee-article">
+      <a class="ee-article-image" href="https://www.electriceyerock.com/2026/12/3oh3-bring-party-to-central-chapelle.html">
+        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjNqKcZz_L-74_hRn2xhe0s7uoWKnCVTPMnM7thZJkpBV2GjVINt6NLPJSOswSwPOHkTsbRy1Hxe1kdN95_1a64mHBlc98h0QNnZAUc-0r_ZXugh_AdYXdBJ5yItpc4R4amBBcGyviEcodgu1e8jLz72qTrjuWAZMSq2UFi_RIcxTtzcixt25yA5ZWUno0/w1200-h800/3OH!320260820Central%20ParkNYC_14.JPG" alt="" loading="lazy">
+      </a>
+      <div class="ee-article-body">
+        <div class="ee-date">2026-12-08</div>
+        <h3><a href="https://www.electriceyerock.com/2026/12/3oh3-bring-party-to-central-chapelle.html">3OH!3 Bring the Party to Central Chapelle</a></h3>
+        <p>Colorado electro-pop duo 3OH!3 return to Paris on June 13, 2027 for a show at Central Chapelle, bringing with them a catalogue synonymous with the hedonistic excesses of late-2000s electronic pop. Formed in Boulder in 2004 by Sean Foreman and Nathaniel Motte, the duo broke through internationally…</p>
+        <a class="ee-read" href="https://www.electriceyerock.com/2026/12/3oh3-bring-party-to-central-chapelle.html">Read article →</a>
+      </div>
+    </article>
+    </div><div class="ee-entry">
+    <article class="ee-article">
+      <a class="ee-article-image" href="https://www.electriceyerock.com/2026/12/social-distortion-born-to-kill-at.html">
+        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhL8hWpbiA4nl7-7ChktNOvwaNCXZZlgiqmhvbdOaSFQwB0xQ3J51zcyGbjQN_Ov-QSKiBksUNIkhCatQVT8xrxePdBkI4XRwFvyjJseERPWfqEfavjiyOlVlJr6_myom6T9n7u83JC0-q6lebaQGvMXyC4JUCQs84ueY2MeoQTrFO3Ie3q6Ej5g9SZJw/w1200-h800/Social%20Distortion300622E%CC%81lyse%CC%81e-MontmartreParis_90.jpg" alt="" loading="lazy">
+      </a>
+      <div class="ee-article-body">
+        <div class="ee-date">2026-12-08</div>
+        <h3><a href="https://www.electriceyerock.com/2026/12/social-distortion-born-to-kill-at.html">Social Distortion: Born To Kill at the Bataclan</a></h3>
+        <p>Five years after their last Paris appearance and twelve years after their last show at the Bataclan, Social Distortion return to the historic venue on July 1, 2027. Having spent much of 2026 on the festival circuit, including appearances at Hellfest and Les Eurockéennes, the Californian punk-rock…</p>
+        <a class="ee-read" href="https://www.electriceyerock.com/2026/12/social-distortion-born-to-kill-at.html">Read article →</a>
+      </div>
+    </article>
+    </div></div>
+      
+    </section>
+    
+    <section class="ee-section">
+      <div class="ee-section-heading">
+        <h2><a href="https://www.electriceyerock.com/p/fridays-playlist.html">Friday&#x27;s Playlists</a></h2>
+        <span>1 articles</span>
+      </div>
+      <div class="ee-article-grid"><div class="ee-entry">
+    <article class="ee-article">
+      <a class="ee-article-image" href="https://www.electriceyerock.com/2026/12/firdays-playlist-all-dead-all-dead.html">
+        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjfbeXRsEZvJ4EqyMdtckujwYlW3An1RE-Mu7sy84QLwIxROl2MLtTOsGxd8ndyXyHcz-4a_bPtSJ0Tc7Te6rOUtvP3Znm5VuUjH4PaSdszTYjZo8MBMlIIqThltS9Gl6BMJpFnk0EIpPWkrJdaIPV8G71k1rbz-NJdMja4J2SAikTT0ic_xGXR0ua68zg/w1200-h800/NMB.png" alt="" loading="lazy">
+      </a>
+      <div class="ee-article-body">
+        <div class="ee-date">2026-12-11</div>
+        <h3><a href="https://www.electriceyerock.com/2026/12/firdays-playlist-all-dead-all-dead.html">Friday&#x27;s Playlist: All Dead, All Dead</a></h3>
+        <p>This Friday&#x27;s Playlist takes a somewhat macabre look at the history of popular music, bringing together bands whose original or definitive line-ups are now entirely deceased. The rules are simple: a minimum of three members (duos would make it too easy), with the birth of rock ’n’ roll as our…</p>
+        <a class="ee-read" href="https://www.electriceyerock.com/2026/12/firdays-playlist-all-dead-all-dead.html">Read article →</a>
+      </div>
+    </article>
+    </div></div>
+      
+    </section>
+    
+    <section class="ee-section ee-calendar">
+      <div class="ee-section-heading">
+        <h2><a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html">Concert Calendar: newly-added shows</a></h2>
+        <span>67 concerts</span>
+      </div>
+      <p class="ee-intro">
+        Newly added concerts at selected Paris-area venues.
+      </p>
+      <ul class="ee-concert-list"><div class="ee-entry">
+    <li class="ee-concert">
+      <time datetime="2027-01-19">2027-01-19</time>
+      <div>
+        <a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-c6f8ea0724d6deb9">Matt Elliott</a>
+        <small>Petit Bain</small>
+      </div>
+      <a class="ee-calendar-link" href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-c6f8ea0724d6deb9">View →</a>
+    </li>
+    </div><div class="ee-entry">
+    <li class="ee-concert">
+      <time datetime="2027-02-17">2027-02-17</time>
+      <div>
+        <a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-b73f9e9b4209dd34">Pythies -</a>
+        <small>Petit Bain</small>
+      </div>
+      <a class="ee-calendar-link" href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-b73f9e9b4209dd34">View →</a>
+    </li>
+    </div><div class="ee-entry">
+    <li class="ee-concert">
+      <time datetime="2027-03-03">2027-03-03</time>
+      <div>
+        <a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-88901cb7e108e84d">Malter</a>
+        <small>La Maroquinerie</small>
+      </div>
+      <a class="ee-calendar-link" href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-88901cb7e108e84d">View →</a>
+    </li>
+    </div><div class="ee-entry">
+    <li class="ee-concert">
+      <time datetime="2027-03-05">2027-03-05</time>
+      <div>
+        <a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-18bea7e41bc9a10d">The Game</a>
+        <small>Bataclan</small>
+      </div>
+      <a class="ee-calendar-link" href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-18bea7e41bc9a10d">View →</a>
+    </li>
+    </div><div class="ee-entry">
+    <li class="ee-concert">
+      <time datetime="2027-03-07">2027-03-07</time>
+      <div>
+        <a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-adc5ecfe48d3daae">BÔA</a>
+        <small>La Maroquinerie</small>
+      </div>
+      <a class="ee-calendar-link" href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-adc5ecfe48d3daae">View →</a>
+    </li>
+    </div><div class="ee-entry">
+    <li class="ee-concert">
+      <time datetime="2027-03-09">2027-03-09</time>
+      <div>
+        <a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-e523e6cc00eb7a6d">M. Pokora</a>
+        <small>L&#x27;Olympia Bruno Coquatrix</small>
+      </div>
+      <a class="ee-calendar-link" href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-e523e6cc00eb7a6d">View →</a>
+    </li>
+    </div><div class="ee-entry">
+    <li class="ee-concert">
+      <time datetime="2027-03-10">2027-03-10</time>
+      <div>
+        <a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-52f166db2bd9ce6b">M. Pokora</a>
+        <small>L&#x27;Olympia Bruno Coquatrix</small>
+      </div>
+      <a class="ee-calendar-link" href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-52f166db2bd9ce6b">View →</a>
+    </li>
+    </div><div class="ee-entry">
+    <li class="ee-concert">
+      <time datetime="2027-03-20">2027-03-20</time>
+      <div>
+        <a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-416564cc14811f2a">Burning Heads</a>
+        <small>La Maroquinerie</small>
+      </div>
+      <a class="ee-calendar-link" href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-416564cc14811f2a">View →</a>
+    </li>
+    </div><div class="ee-entry ee-extra">
+    <li class="ee-concert">
+      <time datetime="2027-03-22">2027-03-22</time>
+      <div>
+        <a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-4edd59734af3c3c0">2 générations chantent pour la 3ème</a>
+        <small>L&#x27;Olympia Bruno Coquatrix</small>
+      </div>
+      <a class="ee-calendar-link" href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-4edd59734af3c3c0">View →</a>
+    </li>
+    </div><div class="ee-entry ee-extra">
+    <li class="ee-concert">
+      <time datetime="2027-04-08">2027-04-08</time>
+      <div>
+        <a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-fca2b51f74033ccd">Pistons</a>
+        <small>Le Trianon</small>
+      </div>
+      <a class="ee-calendar-link" href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-fca2b51f74033ccd">View →</a>
+    </li>
+    </div><div class="ee-entry ee-extra">
+    <li class="ee-concert">
+      <time datetime="2027-04-14">2027-04-14</time>
+      <div>
+        <a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-875de6a24b297e97">Martin Gal</a>
+        <small>La Maroquinerie</small>
+      </div>
+      <a class="ee-calendar-link" href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-875de6a24b297e97">View →</a>
+    </li>
+    </div><div class="ee-entry ee-extra">
+    <li class="ee-concert">
+      <time datetime="2027-04-17">2027-04-17</time>
+      <div>
+        <a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-b0ef953fdb00e21c">Teletech</a>
+        <small>Le Zénith Paris – La Villette</small>
+      </div>
+      <a class="ee-calendar-link" href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-b0ef953fdb00e21c">View →</a>
+    </li>
+    </div><div class="ee-entry ee-extra">
+    <li class="ee-concert">
+      <time datetime="2027-04-18">2027-04-18</time>
+      <div>
+        <a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-39e2e8dfd11c5302">António Zambujo</a>
+        <small>Le Trianon</small>
+      </div>
+      <a class="ee-calendar-link" href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-39e2e8dfd11c5302">View →</a>
+    </li>
+    </div><div class="ee-entry ee-extra">
+    <li class="ee-concert">
+      <time datetime="2027-04-19">2027-04-19</time>
+      <div>
+        <a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-eeae955f9becc899">Ariane Bonzini</a>
+        <small>Le Trianon</small>
+      </div>
+      <a class="ee-calendar-link" href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-eeae955f9becc899">View →</a>
+    </li>
+    </div><div class="ee-entry ee-extra">
+    <li class="ee-concert">
+      <time datetime="2027-04-21">2027-04-21</time>
+      <div>
+        <a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-b493bbd345565406">Bonne nuit</a>
+        <small>Le Trianon</small>
+      </div>
+      <a class="ee-calendar-link" href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-b493bbd345565406">View →</a>
+    </li>
+    </div><div class="ee-entry ee-extra">
+    <li class="ee-concert">
+      <time datetime="2027-04-24">2027-04-24</time>
+      <div>
+        <a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-523eaabacc0d3a0a">Lecya</a>
+        <small>L&#x27;Olympia Bruno Coquatrix</small>
+      </div>
+      <a class="ee-calendar-link" href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-523eaabacc0d3a0a">View →</a>
+    </li>
+    </div><div class="ee-entry ee-extra">
+    <li class="ee-concert">
+      <time datetime="2027-04-24">2027-04-24</time>
+      <div>
+        <a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-d07e64fa83ee0049">Zélie</a>
+        <small>Le Trianon</small>
+      </div>
+      <a class="ee-calendar-link" href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-d07e64fa83ee0049">View →</a>
+    </li>
+    </div><div class="ee-entry ee-extra">
+    <li class="ee-concert">
+      <time datetime="2027-04-25">2027-04-25</time>
+      <div>
+        <a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-279e0509fe168321">Hervé Vilard</a>
+        <small>L&#x27;Olympia Bruno Coquatrix</small>
+      </div>
+      <a class="ee-calendar-link" href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-279e0509fe168321">View →</a>
+    </li>
+    </div><div class="ee-entry ee-extra">
+    <li class="ee-concert">
+      <time datetime="2027-04-27">2027-04-27</time>
+      <div>
+        <a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-8835d7216fa70a56">Requin Chagrin</a>
+        <small>Le Trianon</small>
+      </div>
+      <a class="ee-calendar-link" href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-8835d7216fa70a56">View →</a>
+    </li>
+    </div><div class="ee-entry ee-extra">
+    <li class="ee-concert">
+      <time datetime="2027-04-29">2027-04-29</time>
+      <div>
+        <a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-ddfe4d8e7191e894">Béesau</a>
+        <small>Le Trianon</small>
+      </div>
+      <a class="ee-calendar-link" href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-ddfe4d8e7191e894">View →</a>
+    </li>
+    </div><div class="ee-entry ee-extra">
+    <li class="ee-concert">
+      <time datetime="2027-05-12">2027-05-12</time>
+      <div>
+        <a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-d79b1fca340e463d">Morad</a>
+        <small>Le Zénith Paris – La Villette</small>
+      </div>
+      <a class="ee-calendar-link" href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-d79b1fca340e463d">View →</a>
+    </li>
+    </div><div class="ee-entry ee-extra">
+    <li class="ee-concert">
+      <time datetime="2027-05-15">2027-05-15</time>
+      <div>
+        <a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-1b3745760f0adf41">JAIN</a>
+        <small>Le Trianon</small>
+      </div>
+      <a class="ee-calendar-link" href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-1b3745760f0adf41">View →</a>
+    </li>
+    </div><div class="ee-entry ee-extra">
+    <li class="ee-concert">
+      <time datetime="2027-05-16">2027-05-16</time>
+      <div>
+        <a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-c01b8aed3dab1d96">The White Buffalo</a>
+        <small>Le Trianon</small>
+      </div>
+      <a class="ee-calendar-link" href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-c01b8aed3dab1d96">View →</a>
+    </li>
+    </div><div class="ee-entry ee-extra">
+    <li class="ee-concert">
+      <time datetime="2027-05-17">2027-05-17</time>
+      <div>
+        <a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-f4c55251f3d1d4fc">TKS 2G</a>
+        <small>La Cigale</small>
+      </div>
+      <a class="ee-calendar-link" href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-f4c55251f3d1d4fc">View →</a>
+    </li>
+    </div><div class="ee-entry ee-extra">
+    <li class="ee-concert">
+      <time datetime="2027-05-18">2027-05-18</time>
+      <div>
+        <a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-58024dbb63af2359">Pennywise</a>
+        <small>Bataclan</small>
+      </div>
+      <a class="ee-calendar-link" href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-58024dbb63af2359">View →</a>
+    </li>
+    </div><div class="ee-entry ee-extra">
+    <li class="ee-concert">
+      <time datetime="2027-05-22">2027-05-22</time>
+      <div>
+        <a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-2fedc7b8aa73ea94">4 Quarts D&#x27;Heure</a>
+        <small>Bataclan</small>
+      </div>
+      <a class="ee-calendar-link" href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-2fedc7b8aa73ea94">View →</a>
+    </li>
+    </div><div class="ee-entry ee-extra">
+    <li class="ee-concert">
+      <time datetime="2027-05-27">2027-05-27</time>
+      <div>
+        <a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-7cb26227804f4809">Electro Deluxe</a>
+        <small>Le Trianon</small>
+      </div>
+      <a class="ee-calendar-link" href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-7cb26227804f4809">View →</a>
+    </li>
+    </div><div class="ee-entry ee-extra">
+    <li class="ee-concert">
+      <time datetime="2027-05-28">2027-05-28</time>
+      <div>
+        <a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-c8c44dad65e3b834">Allah Las</a>
+        <small>Le Trianon</small>
+      </div>
+      <a class="ee-calendar-link" href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-c8c44dad65e3b834">View →</a>
+    </li>
+    </div><div class="ee-entry ee-extra">
+    <li class="ee-concert">
+      <time datetime="2027-05-29">2027-05-29</time>
+      <div>
+        <a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-7b766dae73e131cb">Lou ! Sonata – Concert Dessine</a>
+        <small>Le Trianon</small>
+      </div>
+      <a class="ee-calendar-link" href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-7b766dae73e131cb">View →</a>
+    </li>
+    </div><div class="ee-entry ee-extra">
+    <li class="ee-concert">
+      <time datetime="2027-06-01">2027-06-01</time>
+      <div>
+        <a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-de8a7b009a43460e">Clara Ysé</a>
+        <small>Le Trianon</small>
+      </div>
+      <a class="ee-calendar-link" href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-de8a7b009a43460e">View →</a>
+    </li>
+    </div><div class="ee-entry ee-extra">
+    <li class="ee-concert">
+      <time datetime="2027-06-15">2027-06-15</time>
+      <div>
+        <a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-05aba48b57093eaf">Netherwilds</a>
+        <small>Petit Bain</small>
+      </div>
+      <a class="ee-calendar-link" href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-05aba48b57093eaf">View →</a>
+    </li>
+    </div><div class="ee-entry ee-extra">
+    <li class="ee-concert">
+      <time datetime="2027-06-16">2027-06-16</time>
+      <div>
+        <a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-40ba5b8550fed1ba">Morat</a>
+        <small>Bataclan</small>
+      </div>
+      <a class="ee-calendar-link" href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-40ba5b8550fed1ba">View →</a>
+    </li>
+    </div><div class="ee-entry ee-extra">
+    <li class="ee-concert">
+      <time datetime="2027-06-17">2027-06-17</time>
+      <div>
+        <a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-7fb298b8c902e773">Dweezil Zappa</a>
+        <small>La Cigale</small>
+      </div>
+      <a class="ee-calendar-link" href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-7fb298b8c902e773">View →</a>
+    </li>
+    </div><div class="ee-entry ee-extra">
+    <li class="ee-concert">
+      <time datetime="2027-06-18">2027-06-18</time>
+      <div>
+        <a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-98c10302327ddff2">Laucarré</a>
+        <small>La Maroquinerie</small>
+      </div>
+      <a class="ee-calendar-link" href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-98c10302327ddff2">View →</a>
+    </li>
+    </div><div class="ee-entry ee-extra">
+    <li class="ee-concert">
+      <time datetime="2027-06-19">2027-06-19</time>
+      <div>
+        <a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-436ee72ec05dc71b">Star Academy</a>
+        <small>Accor Arena</small>
+      </div>
+      <a class="ee-calendar-link" href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-436ee72ec05dc71b">View →</a>
+    </li>
+    </div><div class="ee-entry ee-extra">
+    <li class="ee-concert">
+      <time datetime="2027-06-19">2027-06-19</time>
+      <div>
+        <a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-3102ae84da737642">Static-X</a>
+        <small>La Machine du Moulin Rouge</small>
+      </div>
+      <a class="ee-calendar-link" href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-3102ae84da737642">View →</a>
+    </li>
+    </div><div class="ee-entry ee-extra">
+    <li class="ee-concert">
+      <time datetime="2027-06-24">2027-06-24</time>
+      <div>
+        <a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-15f6177c1bb725b3">AMG</a>
+        <small>New Morning</small>
+      </div>
+      <a class="ee-calendar-link" href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-15f6177c1bb725b3">View →</a>
+    </li>
+    </div><div class="ee-entry ee-extra">
+    <li class="ee-concert">
+      <time datetime="2027-07-01">2027-07-01</time>
+      <div>
+        <a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-c68974e42fce320a">Social Distortion</a>
+        <small>Bataclan</small>
+      </div>
+      <a class="ee-calendar-link" href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-c68974e42fce320a">View →</a>
+    </li>
+    </div><div class="ee-entry ee-extra">
+    <li class="ee-concert">
+      <time datetime="2027-07-09">2027-07-09</time>
+      <div>
+        <a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-2b8322578f2b8ca8">Frieren: Beyond Journey&#x27;s End</a>
+        <small>Le Zénith Paris – La Villette</small>
+      </div>
+      <a class="ee-calendar-link" href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-2b8322578f2b8ca8">View →</a>
+    </li>
+    </div><div class="ee-entry ee-extra">
+    <li class="ee-concert">
+      <time datetime="2027-07-15">2027-07-15</time>
+      <div>
+        <a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-afe163e4623f7ab6">David Kushner</a>
+        <small>Le Trianon</small>
+      </div>
+      <a class="ee-calendar-link" href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-afe163e4623f7ab6">View →</a>
+    </li>
+    </div><div class="ee-entry ee-extra">
+    <li class="ee-concert">
+      <time datetime="2027-09-11">2027-09-11</time>
+      <div>
+        <a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-8d5cebc3157a2388">Francis Rossi</a>
+        <small>La Cigale</small>
+      </div>
+      <a class="ee-calendar-link" href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-8d5cebc3157a2388">View →</a>
+    </li>
+    </div><div class="ee-entry ee-extra">
+    <li class="ee-concert">
+      <time datetime="2027-09-18">2027-09-18</time>
+      <div>
+        <a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-973f6313fcbde75d">Orange Blossom</a>
+        <small>Le Trianon</small>
+      </div>
+      <a class="ee-calendar-link" href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-973f6313fcbde75d">View →</a>
+    </li>
+    </div><div class="ee-entry ee-extra">
+    <li class="ee-concert">
+      <time datetime="2027-09-22">2027-09-22</time>
+      <div>
+        <a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-04f926fc2d938e01">Cannibal Corpse</a>
+        <small>L&#x27;Olympia Bruno Coquatrix</small>
+      </div>
+      <a class="ee-calendar-link" href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-04f926fc2d938e01">View →</a>
+    </li>
+    </div><div class="ee-entry ee-extra">
+    <li class="ee-concert">
+      <time datetime="2027-10-01">2027-10-01</time>
+      <div>
+        <a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-cf6d040208be094b">Planète Boum Boum</a>
+        <small>La Maroquinerie</small>
+      </div>
+      <a class="ee-calendar-link" href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-cf6d040208be094b">View →</a>
+    </li>
+    </div><div class="ee-entry ee-extra">
+    <li class="ee-concert">
+      <time datetime="2027-10-09">2027-10-09</time>
+      <div>
+        <a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-c8d6221447dfe472">Abd al Malik</a>
+        <small>Le Trianon</small>
+      </div>
+      <a class="ee-calendar-link" href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-c8d6221447dfe472">View →</a>
+    </li>
+    </div><div class="ee-entry ee-extra">
+    <li class="ee-concert">
+      <time datetime="2027-10-16">2027-10-16</time>
+      <div>
+        <a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-249af5a41676cf2d">Imarhan</a>
+        <small>Le Trianon</small>
+      </div>
+      <a class="ee-calendar-link" href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-249af5a41676cf2d">View →</a>
+    </li>
+    </div><div class="ee-entry ee-extra">
+    <li class="ee-concert">
+      <time datetime="2027-10-18">2027-10-18</time>
+      <div>
+        <a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-01b2c044587e5440">Manon Bril</a>
+        <small>Le Trianon</small>
+      </div>
+      <a class="ee-calendar-link" href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-01b2c044587e5440">View →</a>
+    </li>
+    </div><div class="ee-entry ee-extra">
+    <li class="ee-concert">
+      <time datetime="2027-10-28">2027-10-28</time>
+      <div>
+        <a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-4236a5afcc3a6248">La Ruda + Los Tres Puntos</a>
+        <small>Le Trianon</small>
+      </div>
+      <a class="ee-calendar-link" href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-4236a5afcc3a6248">View →</a>
+    </li>
+    </div><div class="ee-entry ee-extra">
+    <li class="ee-concert">
+      <time datetime="2027-11-06">2027-11-06</time>
+      <div>
+        <a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-0f1f19ba55050565">Droges</a>
+        <small>Le Trianon</small>
+      </div>
+      <a class="ee-calendar-link" href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-0f1f19ba55050565">View →</a>
+    </li>
+    </div><div class="ee-entry ee-extra">
+    <li class="ee-concert">
+      <time datetime="2027-11-06">2027-11-06</time>
+      <div>
+        <a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-e1779123349be276">Fantastic Negrito</a>
+        <small>La Cigale</small>
+      </div>
+      <a class="ee-calendar-link" href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-e1779123349be276">View →</a>
+    </li>
+    </div><div class="ee-entry ee-extra">
+    <li class="ee-concert">
+      <time datetime="2027-11-15">2027-11-15</time>
+      <div>
+        <a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-17b132a83c163b55">Florent Marchet</a>
+        <small>Le Trianon</small>
+      </div>
+      <a class="ee-calendar-link" href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-17b132a83c163b55">View →</a>
+    </li>
+    </div><div class="ee-entry ee-extra">
+    <li class="ee-concert">
+      <time datetime="2027-11-21">2027-11-21</time>
+      <div>
+        <a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-05b0e5c513a1a727">NASH</a>
+        <small>Le Trianon</small>
+      </div>
+      <a class="ee-calendar-link" href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-05b0e5c513a1a727">View →</a>
+    </li>
+    </div><div class="ee-entry ee-extra">
+    <li class="ee-concert">
+      <time datetime="2027-11-23">2027-11-23</time>
+      <div>
+        <a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-efabfd9e9964ac7c">Ladaniva</a>
+        <small>Le Trianon</small>
+      </div>
+      <a class="ee-calendar-link" href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-efabfd9e9964ac7c">View →</a>
+    </li>
+    </div><div class="ee-entry ee-extra">
+    <li class="ee-concert">
+      <time datetime="2027-11-24">2027-11-24</time>
+      <div>
+        <a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-240bd67eb1c3e78c">Nuit Incolore</a>
+        <small>Le Trianon</small>
+      </div>
+      <a class="ee-calendar-link" href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-240bd67eb1c3e78c">View →</a>
+    </li>
+    </div><div class="ee-entry ee-extra">
+    <li class="ee-concert">
+      <time datetime="2027-12-05">2027-12-05</time>
+      <div>
+        <a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-812e9fd439ab9dcd">Jesse Cook</a>
+        <small>La Cigale</small>
+      </div>
+      <a class="ee-calendar-link" href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-812e9fd439ab9dcd">View →</a>
+    </li>
+    </div><div class="ee-entry ee-extra">
+    <li class="ee-concert">
+      <time datetime="2027-12-05">2027-12-05</time>
+      <div>
+        <a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-dc01fcb0030f69c2">La Jolie Mariam</a>
+        <small>Le Trianon</small>
+      </div>
+      <a class="ee-calendar-link" href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-dc01fcb0030f69c2">View →</a>
+    </li>
+    </div><div class="ee-entry ee-extra">
+    <li class="ee-concert">
+      <time datetime="2027-12-11">2027-12-11</time>
+      <div>
+        <a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-52fface30bae4a29">Camel Power Club</a>
+        <small>Le Trianon</small>
+      </div>
+      <a class="ee-calendar-link" href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-52fface30bae4a29">View →</a>
+    </li>
+    </div><div class="ee-entry ee-extra">
+    <li class="ee-concert">
+      <time datetime="2027-12-12">2027-12-12</time>
+      <div>
+        <a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-da040ae03c3bfc24">Ana Godefroy</a>
+        <small>Le Trianon</small>
+      </div>
+      <a class="ee-calendar-link" href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-da040ae03c3bfc24">View →</a>
+    </li>
+    </div><div class="ee-entry ee-extra">
+    <li class="ee-concert">
+      <time datetime="2027-12-12">2027-12-12</time>
+      <div>
+        <a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-6d65938e215dd8af">Bilal Hassani</a>
+        <small>L&#x27;Olympia Bruno Coquatrix</small>
+      </div>
+      <a class="ee-calendar-link" href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-6d65938e215dd8af">View →</a>
+    </li>
+    </div><div class="ee-entry ee-extra">
+    <li class="ee-concert">
+      <time datetime="2028-02-03">2028-02-03</time>
+      <div>
+        <a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-e3690166ee126127">Pierre-Emmanuel Barré et Aymeric Lompret</a>
+        <small>Le Zénith Paris – La Villette</small>
+      </div>
+      <a class="ee-calendar-link" href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-e3690166ee126127">View →</a>
+    </li>
+    </div><div class="ee-entry ee-extra">
+    <li class="ee-concert">
+      <time datetime="2028-02-04">2028-02-04</time>
+      <div>
+        <a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-1d1984320b1debd7">Pierre-Emmanuel Barré et Aymeric Lompret</a>
+        <small>Le Zénith Paris – La Villette</small>
+      </div>
+      <a class="ee-calendar-link" href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-1d1984320b1debd7">View →</a>
+    </li>
+    </div><div class="ee-entry ee-extra">
+    <li class="ee-concert">
+      <time datetime="2028-02-05">2028-02-05</time>
+      <div>
+        <a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-b3b65fff4892e980">Pierre-Emmanuel Barré et Aymeric Lompret</a>
+        <small>Le Zénith Paris – La Villette</small>
+      </div>
+      <a class="ee-calendar-link" href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-b3b65fff4892e980">View →</a>
+    </li>
+    </div><div class="ee-entry ee-extra">
+    <li class="ee-concert">
+      <time datetime="2028-02-19">2028-02-19</time>
+      <div>
+        <a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-6a7120bd0f5b9f36">Collectif Ensemble !!!</a>
+        <small>La Cigale</small>
+      </div>
+      <a class="ee-calendar-link" href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-6a7120bd0f5b9f36">View →</a>
+    </li>
+    </div><div class="ee-entry ee-extra">
+    <li class="ee-concert">
+      <time datetime="2028-03-18">2028-03-18</time>
+      <div>
+        <a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-c7d98a1ac4f3a24d">Elmer Food Beat</a>
+        <small>Le Trianon</small>
+      </div>
+      <a class="ee-calendar-link" href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-c7d98a1ac4f3a24d">View →</a>
+    </li>
+    </div><div class="ee-entry ee-extra">
+    <li class="ee-concert">
+      <time datetime="2028-04-15">2028-04-15</time>
+      <div>
+        <a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-d2c8bcd47e25d4a9">Ninho 2028</a>
+        <small>Stade de France</small>
+      </div>
+      <a class="ee-calendar-link" href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-d2c8bcd47e25d4a9">View →</a>
+    </li>
+    </div><div class="ee-entry ee-extra">
+    <li class="ee-concert">
+      <time datetime="2028-04-16">2028-04-16</time>
+      <div>
+        <a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-5d19137897b85c56">Ninho 2028</a>
+        <small>Stade de France</small>
+      </div>
+      <a class="ee-calendar-link" href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-5d19137897b85c56">View →</a>
+    </li>
+    </div><div class="ee-entry ee-extra">
+    <li class="ee-concert">
+      <time datetime="2028-07-29">2028-07-29</time>
+      <div>
+        <a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-028faad7189da596">Clair Obscur : Expedition 33</a>
+        <small>Stade de France</small>
+      </div>
+      <a class="ee-calendar-link" href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-028faad7189da596">View →</a>
+    </li>
+    </div></ul>
+      <button class="ee-expand" type="button" aria-expanded="false">Show all 67 concerts ↓</button>
+      <p class="ee-calendar-footer">
+        <a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html">
+          Explore the complete Paris Area Concert Calendar →
+        </a>
+      </p>
+    </section>
+    
+    <aside class="ee-forum">
+      <a href="https://www.electriceyerock.com/p/forums.html">
+        Join the conversation at the Electric Eye Forums →
+      </a>
+    </aside>
+    <footer class="ee-footer">
+      <p>Electric Eye - A music site with an emphasis on all things electric.</p>
+      <p><a href="https://www.electriceyerock.com/">Visit Electric Eye →</a></p>
+    </footer>
+  </main>
+  <script>
+    (function() {
+      'use strict';
+
+      var parentOrigin = 'https://www.electriceyerock.com';
+
+      function reportHeight() {
+        if (window.parent === window) return;
+
+        var wrapper = document.querySelector('.ee-wrapper');
+        if (!wrapper) return;
+
+        var height = Math.ceil(wrapper.getBoundingClientRect().height);
+
+        window.parent.postMessage({
+          type: 'electric-eye-newsletter-height',
+          height: height
+        }, parentOrigin);
+      }
+
+      document.querySelectorAll('.ee-expand').forEach(function(button) {
+        button.addEventListener('click', function() {
+          var section = button.closest('.ee-section');
+          var expanded = button.getAttribute('aria-expanded') === 'true';
+
+          section.querySelectorAll('.ee-extra').forEach(function(item) {
+            item.style.display = expanded ? 'none' : 'block';
+          });
+
+          button.setAttribute('aria-expanded', String(!expanded));
+          button.textContent = expanded ? 'Show all ↓' : 'Show fewer ↑';
+
+          reportHeight();
+        });
+      });
+
+      window.addEventListener('load', function() {
+        reportHeight();
+
+        if (window.parent !== window) {
+          window.parent.postMessage({
+            type: 'electric-eye-newsletter-ready'
+          }, parentOrigin);
+        }
+      });
+
+      if ('ResizeObserver' in window) {
+        var wrapper = document.querySelector('.ee-wrapper');
+        if (wrapper) {
+          new ResizeObserver(reportHeight).observe(wrapper);
+        }
+      }
+
+      reportHeight();
+    }());
+    </script>
+</body>
+</html>
