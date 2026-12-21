@@ -3,6 +3,11 @@
   "editions": {
     "weekly": [
       {
+        "identifier": "2026-W51",
+        "path": "weekly/2026-W51.html",
+        "label": "Week 51 — December 14, 2026"
+      },
+      {
         "identifier": "2026-W50",
         "path": "weekly/2026-W50.html",
         "label": "Week 50 — December 7, 2026"
