@@ -1,1 +1,1 @@
-window.ElectricEyeNewsletterLatest = Object.freeze({"schema_version":1,"latest":{"identifier":"2026-W50","path":"weekly/2026-W50.html"},"editions":{"monthly":{"identifier":"2026-11","path":"monthly/2026-11.html"},"weekly":{"identifier":"2026-W50","path":"weekly/2026-W50.html"}}});
+window.ElectricEyeNewsletterLatest = Object.freeze({"schema_version":1,"latest":{"identifier":"2026-W51","path":"weekly/2026-W51.html"},"editions":{"monthly":{"identifier":"2026-11","path":"monthly/2026-11.html"},"weekly":{"identifier":"2026-W51","path":"weekly/2026-W51.html"}}});
