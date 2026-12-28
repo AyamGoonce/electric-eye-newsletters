@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Electric Eye — 2026-W52 Newsletter</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #111114;
+      --panel: #1b1b20;
+      --line: #35353d;
+      --text: #f0f0f1;
+      --muted: #aaaaaf;
+      --accent: #d82323;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.6 Arial, Helvetica, sans-serif;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:hover { color: var(--accent); }
+    .ee-wrapper { max-width: 1140px; margin: auto; padding: 30px 24px 90px; }
+    .ee-header {
+      text-align: center;
+      padding: 65px 20px 55px;
+      border-bottom: 1px solid var(--line);
+    }
+    .ee-brand {
+      display: inline-block;
+      color: var(--text);
+      text-transform: uppercase;
+      font-size: clamp(42px, 8vw, 92px);
+      font-weight: 900;
+      letter-spacing: -.06em;
+      line-height: 1;
+    }
+    .ee-kicker {
+      color: var(--accent);
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      margin-top: 26px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .ee-header h1 { font-size: clamp(26px, 4vw, 46px); margin: 10px 0; }
+    .ee-header p { color: var(--muted); margin: 0; }
+    .ee-socials {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      margin-top: 24px;
+    }
+    .ee-socials a {
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+    }
+    .ee-socials a:hover { color: var(--accent); }
+    .ee-socials svg {
+      width: 25px;
+      height: 25px;
+      fill: currentColor;
+    }
+    .ee-forum {
+      text-align: center;
+      margin-top: 65px;
+      padding: 25px 15px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      font-size: 18px;
+      font-weight: bold;
+    }
+    .ee-forum a { color: var(--accent); }
+    .ee-section { padding-top: 55px; }
+    .ee-section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 15px;
+      border-bottom: 2px solid var(--accent);
+      margin-bottom: 25px;
+    }
+    .ee-section-heading h2 { font-size: 28px; margin: 0 0 12px; }
+    .ee-section-heading span { color: var(--muted); font-size: 13px; }
+    .ee-article-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .ee-article {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      height: 100%;
+      overflow: hidden;
+    }
+    .ee-article-image {
+      display: block;
+      aspect-ratio: 3 / 2;
+      background: #29292f;
+      overflow: hidden;
+    }
+    .ee-article-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .ee-article-body { padding: 13px; }
+    .ee-date {
+      color: var(--accent);
+      font-size: 12px;
+      letter-spacing: .08em;
+      margin-bottom: 9px;
+    }
+    .ee-article h3 { font-size: 16px; line-height: 1.35; margin: 0 0 8px; }
+    .ee-article p { color: #c6c6ca; font-size: 12px; line-height: 1.5; margin: 0 0 12px; }
+    .ee-read { color: var(--accent); font-size: 13px; font-weight: bold; }
+    .ee-extra { display: none; }
+    .ee-expand {
+      display: block;
+      margin: 28px auto 0;
+      color: var(--accent);
+      background: transparent;
+      border: 1px solid var(--accent);
+      padding: 12px 28px;
+      cursor: pointer;
+      font: inherit;
+    }
+    .ee-expand:hover { background: var(--accent); color: #111; }
+    .ee-intro { color: var(--muted); }
+    .ee-concert-list { list-style: none; padding: 0; }
+    .ee-concert {
+      display: grid;
+      grid-template-columns: 110px minmax(0, 1fr) 70px;
+      align-items: center;
+      gap: 18px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .ee-concert time { color: var(--accent); font-size: 13px; }
+    .ee-concert small { display: block; color: var(--muted); }
+    .ee-calendar-link { color: var(--accent); font-size: 13px; text-align: right; }
+    .ee-calendar-footer { margin-top: 30px; color: var(--accent); }
+    .ee-footer {
+      text-align: center;
+      margin-top: 70px;
+      padding-top: 25px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+    }
+    @media (min-width: 681px) and (max-width: 950px) {
+      .ee-article-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 680px) {
+      .ee-wrapper { padding: 15px 15px 60px; }
+      .ee-header { padding: 40px 10px; }
+      .ee-article-grid { grid-template-columns: 1fr; }
+      .ee-section-heading h2 { font-size: 23px; }
+      .ee-concert { grid-template-columns: 85px minmax(0, 1fr); }
+      .ee-calendar-link { display: none; }
+    }
+    </style>
+</head>
+<body>
+  <main class="ee-wrapper">
+    <header class="ee-header">
+      <a class="ee-brand" href="https://www.electriceyerock.com/" aria-label="Electric Eye homepage">Electric Eye</a>
+      <div class="ee-kicker">Weekly Newsletter</div>
+      <h1>2026-W52</h1>
+      <p>Concerts, reviews, interviews, news and playlists.</p>
+      <nav class="ee-socials" aria-label="Electric Eye social media">
+        <a href="https://www.facebook.com/ElectricEyeRock/"
+           aria-label="Electric Eye on Facebook"
+           title="Facebook" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.51 1.49-3.9 3.77-3.9 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.77l-.44 2.89h-2.33v6.99A10 10 0 0 0 22 12Z"/>
+          </svg>
+        </a>
+        <a href="https://www.instagram.com/electric_eye_photo/"
+           aria-label="Electric Eye on Instagram"
+           title="Instagram" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5"
+                  fill="none" stroke="currentColor" stroke-width="2"/>
+            <circle cx="12" cy="12" r="4.5"
+                    fill="none" stroke="currentColor" stroke-width="2"/>
+            <circle cx="18" cy="6" r="1.2"/>
+          </svg>
+        </a>
+      </nav>
+    </header>
+    
+    <section class="ee-section">
+      <div class="ee-section-heading">
+        <h2><a href="https://www.electriceyerock.com/p/concert-photos-reviews.html">Concert Reviews</a></h2>
+        <span>4 articles</span>
+      </div>
+      <div class="ee-article-grid"><div class="ee-entry">
+    <article class="ee-article">
+      <a class="ee-article-image" href="https://www.electriceyerock.com/2026/12/dendana-babour-sauvage-paris-december.html">
+        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi7ag6BwrLpoZNm5z6o6eZqOqrE0Vc0f0wxKM7kd0ezhlP7MmCfNJfZGhdK4SBR9bS7qr5Rg7nPBzysyddBFJElQPkTPtnLJdgEHhd6FYgvBMcm_tOys7wuIAkTiPjR_FVO1fRnKIZEuUnSgKzbS3M8WkhVP9DVzJ8AhJfzJeZn_ZwgxBpGrUivgRBFocw/w1200-h800/Dendana%201%2020261227Babour%20SauvageParis%2019%20_22.JPG" alt="" loading="lazy">
+      </a>
+      <div class="ee-article-body">
+        <div class="ee-date">2026-12-27</div>
+        <h3><a href="https://www.electriceyerock.com/2026/12/dendana-babour-sauvage-paris-december.html">Dendana @ Babour Sauvage, Paris - December 27th, 2026</a></h3>
+        <p>Aboard a barge moored on the Canal de l&#x27;Ourcq, Algerian singer-songwriter Dendana treats us to a wonderful evening of music for which borders, musical or otherwise, have been abolished. Gnawa, Pop, Chanson, Raï, Soul, Jazz and various other musical idioms come together in the hands of musicians…</p>
+        <a class="ee-read" href="https://www.electriceyerock.com/2026/12/dendana-babour-sauvage-paris-december.html">Read article →</a>
+      </div>
+    </article>
+    </div><div class="ee-entry">
+    <article class="ee-article">
+      <a class="ee-article-image" href="https://www.electriceyerock.com/2026/12/shoom-supersonic-club-paris-december.html">
+        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgHxGvK7RRCjM4bRpNQHcyVxsg-tBXF4d6hCnYVSfyekIhcy8QCgC4C5zZWZN7hCdOLjaxrLKOFPqkM9OHldY-uQO7LOhdkFCzKuJw5DuWgB7fuvCaqBKccPYr-VWx_fD0YNPDHHuiiHFJWSuHS_Ywoh0KhK0Om9aeOvldxCuEqbub7A2G1cYq5NsHQFYU/w1200-h800/Shoom20261222La%20Dame%20de%20CantonParis_27.JPG" alt="" loading="lazy">
+      </a>
+      <div class="ee-article-body">
+        <div class="ee-date">2026-12-21</div>
+        <h3><a href="https://www.electriceyerock.com/2026/12/shoom-supersonic-club-paris-december.html">shoom @ Supersonic (Club), Paris - December 21st, 2026</a></h3>
+        <p>.ee-shoom-apple { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; align-items:start; width:100%; margin:20px auto; }.ee-shoom-apple &gt; iframe { display:block; box-sizing:border-box; min-width:0; max-width:100%; width:100%; height:450px; border:0; border-radius:12px…</p>
+        <a class="ee-read" href="https://www.electriceyerock.com/2026/12/shoom-supersonic-club-paris-december.html">Read article →</a>
+      </div>
+    </article>
+    </div><div class="ee-entry">
+    <article class="ee-article">
+      <a class="ee-article-image" href="https://www.electriceyerock.com/2026/12/flurp-supersonic-club-paris-december.html">
+        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjITSl_vXyXHq3lgydRTzhRiG47uSPdNuRUGcNxcSuAM3FoV25blLL-beIVRcLOm7C245_RtEWTGdx_ho_Ans7I7Iv2Yqlj_u_0AEcHMasC4ppt4EiIxwE43ocHj8CZna4zenTQEgb87bub7Rrv6bcpew7trRLTsfpION8SFKHFCu-iTQYMZ_tIlErx_ew/w1200-h800/Flurp20261222La%20Dame%20de%20CantonParis_42.JPG" alt="" loading="lazy">
+      </a>
+      <div class="ee-article-body">
+        <div class="ee-date">2026-12-21</div>
+        <h3><a href="https://www.electriceyerock.com/2026/12/flurp-supersonic-club-paris-december.html">Flurp @ Supersonic (Club), Paris - December 21st, 2026</a></h3>
+        <p>A Paris-based quartet led by American guitarist and composer Jason Donenfeld, Flurp frequently bring to mind the Jazz Rock explorations of Soft Machine, but also the ghostly, evocative Americana soundscapes of Bill Frisell, whose music they cover towards the end of their set.Their music is at once…</p>
+        <a class="ee-read" href="https://www.electriceyerock.com/2026/12/flurp-supersonic-club-paris-december.html">Read article →</a>
+      </div>
+    </article>
+    </div><div class="ee-entry">
+    <article class="ee-article">
+      <a class="ee-article-image" href="https://www.electriceyerock.com/2026/12/namakis-supersonic-club-paris-december.html">
+        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgzByJEXpyCWgNu0A_QepdvpKhJ0jMxjyVO_bmNNeqOU1ceaSWX1CIJo6rWeEUMGrapQ7eaXwgCxEsfwjiB1N4m9Q_CsyQzoU_lnWyyr8MUuqlqe4btE0bGMyFWXq14lej4Eaibt3EpHJUUM-b0QEgH2odyCxZGSVPsS8MZoTBz8JFGQC4jVQzzz8uSohM/w1200-h800/Namakis20261222La%20Dame%20de%20CantonParis_46.JPG" alt="" loading="lazy">
+      </a>
+      <div class="ee-article-body">
+        <div class="ee-date">2026-12-21</div>
+        <h3><a href="https://www.electriceyerock.com/2026/12/namakis-supersonic-club-paris-december.html">Namakis @ Supersonic (Club), Paris - December 21st, 2026</a></h3>
+        <p>.ee-namakis-apple { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; width: 100%; margin: 20px auto; }.ee-namakis-apple &gt; iframe { display: block; box-sizing: border-box; min-width: 0; max-width: 100%; width: 100%; height: 450px; border: 0…</p>
+        <a class="ee-read" href="https://www.electriceyerock.com/2026/12/namakis-supersonic-club-paris-december.html">Read article →</a>
+      </div>
+    </article>
+    </div></div>
+      
+    </section>
+    
+    <section class="ee-section">
+      <div class="ee-section-heading">
+        <h2><a href="https://www.electriceyerock.com/p/news.html">News</a></h2>
+        <span>17 articles</span>
+      </div>
+      <div class="ee-article-grid"><div class="ee-entry">
+    <article class="ee-article">
+      <a class="ee-article-image" href="https://www.electriceyerock.com/2026/12/charley-crockett-deals-new-hand-with.html">
+        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhDQqxIFescE21SQ50Se8o1FlJd3XhX9Jdud_DonhEJqPZybeHzuHoxTGPtXCmPQWszyTS5_l95WpCV-JhPGmeG-jJ-tpAS3S2z0Ex7Wu1pRj0AMl8Haz9LynNBjuR7VcrDIiG3Qjoj18YkdNDT7xLUmPQ1ka3kjSoQgXkmFblmuW1xGrlMFxvwN_EuZfE/w1200-h800/Charley%20Crockett120923Caf%C3%A9%20de%20la%20DanseParis%2011_37.JPG" alt="" loading="lazy">
+      </a>
+      <div class="ee-article-body">
+        <div class="ee-date">2026-12-27</div>
+        <h3><a href="https://www.electriceyerock.com/2026/12/charley-crockett-deals-new-hand-with.html">Charley Crockett Deals a New Hand with “Amarillo Slim”</a></h3>
+        <p>Prolific Texas country singer-songwriter Charley Crockett released his new single, “Amarillo Slim,” on Christmas Day, offering a first taste of his upcoming eighteenth studio album, Raw Deal. Borrowing its title from the nickname of the legendary professional gambler, the song tells the story of a…</p>
+        <a class="ee-read" href="https://www.electriceyerock.com/2026/12/charley-crockett-deals-new-hand-with.html">Read article →</a>
+      </div>
+    </article>
+    </div><div class="ee-entry">
+    <article class="ee-article">
+      <a class="ee-article-image" href="https://www.electriceyerock.com/2026/12/john-scofield-celebrates-75-years-at-la.html">
+        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg_thjwHPPFEu7O_jQFa4PsXEm6uBQ_3Qcvl7rldOYlFL5xq9NcqP_vjlQ6lq-xsV57ygutj_NkQFFxIo7ErhB-S7ASrdDGM6gzquRt2zuaZZVCcPqjZ6flgUcoeJFNA_BFNr79okSK95UkSZN-E_lql2etvCqyDAYfB3rOWYS-V_TN9b2GqbEP8lzviQ/w1200-h800/Scary%20Goldings04092022Grande%20Halle%20de%20La%20VilletteParis%2019_301.jpg" alt="" loading="lazy">
+      </a>
+      <div class="ee-article-body">
+        <div class="ee-date">2026-12-26</div>
+        <h3><a href="https://www.electriceyerock.com/2026/12/john-scofield-celebrates-75-years-at-la.html">John Scofield Celebrates 75 Years at La Seine Musicale</a></h3>
+        <p>Having just celebrated his 75th birthday, American jazz guitar great John Scofield is marking the occasion with a European tour that will take him to the Auditorium de La Seine Musicale on February 24, 2027. Dubbed Combo 75, the project reunites the quartet responsible for his 2018 album Combo 66…</p>
+        <a class="ee-read" href="https://www.electriceyerock.com/2026/12/john-scofield-celebrates-75-years-at-la.html">Read article →</a>
+      </div>
+    </article>
+    </div><div class="ee-entry">
+    <article class="ee-article">
+      <a class="ee-article-image" href="https://www.electriceyerock.com/2026/12/eastwood-morricone-leone-fistful-of.html">
+        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgPYX1mE7jz-4atVenlJ-gbwaxXA5FMWAoDVzw7upEzzddH3clpjXXSObBbS0P0isxTq0ZHUuZ9m1KHZL1F57HpX1s7ec5yTVVyxMhyd1F-OYkUMdxWWF-P92TXh2P7wlBq5wsEqUSmxl3q5zjF6QytfKrZ6JG5a2fnml19n78iG7XBR-UdUPz38lNt_1M/w1200-h800/IMG_0743.jpeg" alt="" loading="lazy">
+      </a>
+      <div class="ee-article-body">
+        <div class="ee-date">2026-12-26</div>
+        <h3><a href="https://www.electriceyerock.com/2026/12/eastwood-morricone-leone-fistful-of.html">Eastwood, Morricone &amp; Leone: A Fistful of Dollars in Concert at Le Grand Rex</a></h3>
+        <p>More than sixty years after French audiences discovered Sergio Leone’s A Fistful of Dollars at Le Grand Rex in March 1966, the film will return to the very same cinema on April 9, 2027, at 8:30 pm, with Ennio Morricone’s legendary score performed live by the Orchestre national d’Île-de-France. With…</p>
+        <a class="ee-read" href="https://www.electriceyerock.com/2026/12/eastwood-morricone-leone-fistful-of.html">Read article →</a>
+      </div>
+    </article>
+    </div><div class="ee-entry">
+    <article class="ee-article">
+      <a class="ee-article-image" href="https://www.electriceyerock.com/2026/12/rock-album-of-2026-rolling-stones.html">
+        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg59BIzUFdTl7fZLU0_zzk7Q0E1N1w3m2w3NrsRN_JyxaEaZ29egWpES86UxOknwEJHXCgHfBLDrvnfR1V3dJ3jsrcfnS6k88H5GumlknVZJiGCpybGdXSerfnGhT9TsEbqix5m-jBGowcH1bbR5-Y4Sy-_k3C9hUqaIEbAObzBBzVBJX8U-cK8hziFATE/w1200-h800/RSFLSZJPG.jpg" alt="" loading="lazy">
+      </a>
+      <div class="ee-article-body">
+        <div class="ee-date">2026-12-26</div>
+        <h3><a href="https://www.electriceyerock.com/2026/12/rock-album-of-2026-rolling-stones.html">Rock Album of 2026: The Rolling Stones - Foreign Tongues</a></h3>
+        <p>We call these the best albums of 2026, although the notion of a definitive hierarchy in music is, of course, absurd. They&#x27;re not necessarily our favourite albums of the year, either. They&#x27;re records we&#x27;ve been particularly taken with, for all sorts of reasons, in a year that has produced an…</p>
+        <a class="ee-read" href="https://www.electriceyerock.com/2026/12/rock-album-of-2026-rolling-stones.html">Read article →</a>
+      </div>
+    </article>
+    </div><div class="ee-entry">
+    <article class="ee-article">
+      <a class="ee-article-image" href="https://www.electriceyerock.com/2026/12/prog-album-of-2026-papangu-celestial.html">
+        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgfXNbv9GLZdWpveOWUyskgGwLFOn8Mh30mZ2HxlNALLrl25bp65xVx-uaQJUo24oKrHVUfeJDNT2S1XhEEHQiC_zMzlZghMYKCQIgUoBi9eIk6rWqercAc0eCKogUvDAs93xVlmw2nCvgV6ZRYdpN2BMZvW_01ZHNq7N-_yyoLmQYNv_CWHrEPoIqiKFc/w1200-h800/Papangu20260822Le%20KlubParis_6.JPG" alt="" loading="lazy">
+      </a>
+      <div class="ee-article-body">
+        <div class="ee-date">2026-12-26</div>
+        <h3><a href="https://www.electriceyerock.com/2026/12/prog-album-of-2026-papangu-celestial.html">Prog Album of 2026: Papangu - Celestial</a></h3>
+        <p>We call these the best albums of 2026, although the notion of a definitive hierarchy in music is, of course, absurd. They&#x27;re not necessarily our favourite albums of the year, either. They&#x27;re records we&#x27;ve been particularly taken with, for all sorts of reasons, in a year that has produced an…</p>
+        <a class="ee-read" href="https://www.electriceyerock.com/2026/12/prog-album-of-2026-papangu-celestial.html">Read article →</a>
+      </div>
+    </article>
+    </div><div class="ee-entry">
+    <article class="ee-article">
+      <a class="ee-article-image" href="https://www.electriceyerock.com/2026/12/pop-album-of-2026-beabadoobee-pylon.html">
+        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiwyZjUPZhIgM3o944L9QpSNmpewvZMC1HbzXdtWCTtzitAE2ldLG2MdpvE9RieljkTkdfdl0e9apSmfwrjDQ8AMjn2yJLPX_2bq0RVZrZ8C2HBiZByOL4PpsLxK-ZaIaE3D0WciZpYxK9kdXOFROFz6sMC5cYChuB3y-BY3GI0pUy-xugEDjP2mbahBEM/w1200-h800/Beabadoobee%202%2020261201Le%20Ze%CC%81nithParis%2019_33.JPG" alt="" loading="lazy">
+      </a>
+      <div class="ee-article-body">
+        <div class="ee-date">2026-12-26</div>
+        <h3><a href="https://www.electriceyerock.com/2026/12/pop-album-of-2026-beabadoobee-pylon.html">Pop Album of 2026: beabadoobee - Pylon</a></h3>
+        <p>We call these the best albums of 2026, although the notion of a definitive hierarchy in music is, of course, absurd. They&#x27;re not necessarily our favourite albums of the year, either. They&#x27;re records we&#x27;ve been particularly taken with, for all sorts of reasons, in a year that has produced an…</p>
+        <a class="ee-read" href="https://www.electriceyerock.com/2026/12/pop-album-of-2026-beabadoobee-pylon.html">Read article →</a>
+      </div>
+    </article>
+    </div><div class="ee-entry">
+    <article class="ee-article">
+      <a class="ee-article-image" href="https://www.electriceyerock.com/2026/12/metal-album-of-2026-green-lung.html">
+        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjhaohYiCxSgtNJ5b2yNwKxP6GATDDBtLOHvd4Hk03KyHuTniQ4bMuf2LquW3u755Rr_dUiQMVr8emWvRINtLJFO1p-Su3KEf8mYefxuLmH0RyOn319jczUwGgHKabx48_m9_Pet1EAJ1doBIIu9xktm2o4V_zXy6tDFy9y4dsAizIvX4iJatwXh476dng/w1200-h800/Green%20Lung%203%2020261215BataclanParis_102.JPG" alt="" loading="lazy">
+      </a>
+      <div class="ee-article-body">
+        <div class="ee-date">2026-12-26</div>
+        <h3><a href="https://www.electriceyerock.com/2026/12/metal-album-of-2026-green-lung.html">Metal Album of 2026: Green lung - Necropolitan</a></h3>
+        <p>We call these the best albums of 2026, although the notion of a definitive hierarchy in music is, of course, absurd. They&#x27;re not necessarily our favourite albums of the year, either. They&#x27;re records we&#x27;ve been particularly taken with, for all sorts of reasons, in a year that has produced an…</p>
+        <a class="ee-read" href="https://www.electriceyerock.com/2026/12/metal-album-of-2026-green-lung.html">Read article →</a>
+      </div>
+    </article>
+    </div><div class="ee-entry">
+    <article class="ee-article">
+      <a class="ee-article-image" href="https://www.electriceyerock.com/2026/12/jazz-album-of-2026-bireli-lagrene.html">
+        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhVzGnvLrGHCrFbP8BRNTLD8j9vYezCW2vIAbhXjf9B10Nvked4aciOty67ZWglSvsUk4XHgCkaqiCUGr6WaglwAwX0gCpLRYD_yJD3Ornkw2Ki1vxKvS9X9FPYdqPQSchCF-fCpYbT7cpEvnOh9gO6cviI3eKJfcY1_TeSbYiaSeeMCOXkD6mBTi5bLzI/w1200-h800/Bire%CC%81li%20Lagre%CC%80ne20260317Studio%20Sextan%20_%20PeeWeeMalakoff_60.jpg" alt="" loading="lazy">
+      </a>
+      <div class="ee-article-body">
+        <div class="ee-date">2026-12-26</div>
+        <h3><a href="https://www.electriceyerock.com/2026/12/jazz-album-of-2026-bireli-lagrene.html">Jazz Album of 2026: Biréli Lagrène - Elegant People</a></h3>
+        <p>We call these the best albums of 2026, although the notion of a definitive hierarchy in music is, of course, absurd. They&#x27;re not necessarily our favourite albums of the year, either. They&#x27;re records we&#x27;ve been particularly taken with, for all sorts of reasons, in a year that has produced an…</p>
+        <a class="ee-read" href="https://www.electriceyerock.com/2026/12/jazz-album-of-2026-bireli-lagrene.html">Read article →</a>
+      </div>
+    </article>
+    </div><div class="ee-entry ee-extra">
+    <article class="ee-article">
+      <a class="ee-article-image" href="https://www.electriceyerock.com/2026/12/soul-funk-album-of-2026-olympians-in.html">
+        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgK_9d_x8FGAeGniLWJzC8AalB_QA-s0u4-mGgr6WT2yEIlIbfAmlXU-a3qOLISR2u5cY-DtsoA0ov5vdsq5_EV0qZAgNN-MAQrL6wrc2cfkOF2I77X8-VS-xZlhqN22DQ8ngxjD5iIAImA8JCuap2MDqHEVX2oC70rWllbvaiRemzznKiWIBnF7ahKPgk/w1200-h800/to26.jpg" alt="" loading="lazy">
+      </a>
+      <div class="ee-article-body">
+        <div class="ee-date">2026-12-26</div>
+        <h3><a href="https://www.electriceyerock.com/2026/12/soul-funk-album-of-2026-olympians-in.html">Soul / Funk Album of 2026: The Olympians - In Search of a Revival</a></h3>
+        <p>With its lush orchestrations, irresistible grooves and sweeping melodies, In Search of a Revival could just as easily have been released in 1967 or 1973. The Olympians capture the grandeur of a golden age of instrumental soul, when a few bars of music could convey as much drama as an entire film.…</p>
+        <a class="ee-read" href="https://www.electriceyerock.com/2026/12/soul-funk-album-of-2026-olympians-in.html">Read article →</a>
+      </div>
+    </article>
+    </div><div class="ee-entry ee-extra">
+    <article class="ee-article">
+      <a class="ee-article-image" href="https://www.electriceyerock.com/2026/12/hip-hop-rap-album-of-2026-earl.html">
+        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgrUkSmlrqZf4V19E54PhT_26qYE7Oxh6lAE_R2SnLiBmxx7tIDY0xpeOQmP4vYdm73Hiq-tFsuJMJGJuVorTdKtrUJiCrlLTH5N2r7ty2go6wyoPi7UkXD29qe9OUyYRWGLuny9q6yPPTVXiiBTgtecC03BO8GGEcBrCxQqetkvZju6h_4K-OLgZGp25I/w1200-h800/Earl%20Sweatshirt%20&amp;%20Mike20260907Elysee%20MontmartreParis_59.JPG" alt="" loading="lazy">
+      </a>
+      <div class="ee-article-body">
+        <div class="ee-date">2026-12-26</div>
+        <h3><a href="https://www.electriceyerock.com/2026/12/hip-hop-rap-album-of-2026-earl.html">Hip Hop / Rap Album of 2026: Earl Sweatshirt and Mike - POMPEII // UTILITY</a></h3>
+        <p>We call these the best albums of 2026, although the notion of a definitive hierarchy in music is, of course, absurd. They&#x27;re not necessarily our favourite albums of the year, either. They&#x27;re records we&#x27;ve been particularly taken with, for all sorts of reasons, in a year that has produced an…</p>
+        <a class="ee-read" href="https://www.electriceyerock.com/2026/12/hip-hop-rap-album-of-2026-earl.html">Read article →</a>
+      </div>
+    </article>
+    </div><div class="ee-entry ee-extra">
+    <article class="ee-article">
+      <a class="ee-article-image" href="https://www.electriceyerock.com/2026/12/electronic-album-of-2026-avalanches-no.html">
+        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhczDmnH_l9ctk2lbEIIY8IGkc-mYNNVdRMOLB5F2MCQSgiW1PqO-y9Dhkg9mREPXIc_GkpF5xKIfOPmZ10fAWTrIA6AsckAmLPLXRlSIypxVK3xkdmjBx16ejICOJ1V27HcqdPBAiNLpPI3rICEAPThfFPIIX0mfY_wevucBxmTflORcUne2jQEay3xds/w1200-h800/tanbm.png.webp" alt="" loading="lazy">
+      </a>
+      <div class="ee-article-body">
+        <div class="ee-date">2026-12-26</div>
+        <h3><a href="https://www.electriceyerock.com/2026/12/electronic-album-of-2026-avalanches-no.html">Electronic Album of 2026: The Avalanches - No Bad Memories</a></h3>
+        <p>The Avalanches take their time crafting albums (No Bad Memories is only their fourth in more than a quarter of a century), but when they do release one, it&#x27;s filled to the brim. Samples, musical fragments and melodic ideas come at the listener at an almost dizzying pace. With guests ranging from…</p>
+        <a class="ee-read" href="https://www.electriceyerock.com/2026/12/electronic-album-of-2026-avalanches-no.html">Read article →</a>
+      </div>
+    </article>
+    </div><div class="ee-entry ee-extra">
+    <article class="ee-article">
+      <a class="ee-article-image" href="https://www.electriceyerock.com/2026/12/country-folk-americana-album-of-2026.html">
+        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiYmlejU8JhHARwuGhb_abG81oZyvH7p0uEEnFbkiE3-NshBdumvmafkzIm-JfrvgHxwDYsg1K-QwCCN36h1701QqrR2YZdtk_z_goZxIbqiTLuj7ZleU3sFqFTA54fHo5Pg3nEq-wLFzTW0nFoT9fCkp9eGhYUuWCWCl9M_JJ_OuRUOnC5nu5MKk4zeVM/w1200-h800/Rhiannon%20Giddens20260927AlhambraParis%2010_107.JPG" alt="" loading="lazy">
+      </a>
+      <div class="ee-article-body">
+        <div class="ee-date">2026-12-26</div>
+        <h3><a href="https://www.electriceyerock.com/2026/12/country-folk-americana-album-of-2026.html">Country / Folk / Americana Album of 2026: Rhiannon Giddens - Hope Is The Thing With Feathers</a></h3>
+        <p>We call these the best albums of 2026, although the notion of a definitive hierarchy in music is, of course, absurd. They&#x27;re not necessarily our favourite albums of the year, either. They&#x27;re records we&#x27;ve been particularly taken with, for all sorts of reasons, in a year that has produced an…</p>
+        <a class="ee-read" href="https://www.electriceyerock.com/2026/12/country-folk-americana-album-of-2026.html">Read article →</a>
+      </div>
+    </article>
+    </div><div class="ee-entry ee-extra">
+    <article class="ee-article">
+      <a class="ee-article-image" href="https://www.electriceyerock.com/2026/12/blues-album-of-2026-keb-mo-breakdown.html">
+        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh_nEHc5rfWzV-l4uT3svIDj7CFQ7U6A7zSqg7bAjgrF6kY85KWCIQUx6GdaDWK5fOkJwiKG3SYA_ev-Ufx5e-7AT9ia-DnsoxVAY9LHu3KCXviA5cXf-z9pNwBTw7BQ1pLWogu5PuMUkqQP0pgi2Ho1jFOpxALtvdo16NE8PbAJT7EdJJywGa0zCaohaM/w1200-h800/Keb%20Mo%200320260613BataclanParis%2011_15.JPG" alt="" loading="lazy">
+      </a>
+      <div class="ee-article-body">
+        <div class="ee-date">2026-12-26</div>
+        <h3><a href="https://www.electriceyerock.com/2026/12/blues-album-of-2026-keb-mo-breakdown.html">Blues Album of 2026: Keb&#x27; Mo&#x27; - The Breakdown</a></h3>
+        <p>We call these the best albums of 2026, although the notion of a definitive hierarchy in music is, of course, absurd. They&#x27;re not necessarily our favourite albums of the year, either. They&#x27;re records we&#x27;ve been particularly taken with, for all sorts of reasons, in a year that has produced an…</p>
+        <a class="ee-read" href="https://www.electriceyerock.com/2026/12/blues-album-of-2026-keb-mo-breakdown.html">Read article →</a>
+      </div>
+    </article>
+    </div><div class="ee-entry ee-extra">
+    <article class="ee-article">
+      <a class="ee-article-image" href="https://www.electriceyerock.com/2026/12/alternative-punk-album-of-2026-teenage.html">
+        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgkHUlnBEtGP2DofS_HakGAuO1Qriw-AJRVre-I7bFApNjmH5VNI5nPrVRko7sumaL337z3vkC2sJB3fzwSye8xUJ-GyAECpNBu5cyIZfvKev9QkmK62WEZTiil9UiOzDKQuIVras0-v0z3tbDBKahOYgQBS_DJJDzXByzDhzUlioIIXb7NkBzFgcLisGg/w1200-h800/Teenage%20Fanclub0120261022Petit%20BainParis_22.JPG" alt="" loading="lazy">
+      </a>
+      <div class="ee-article-body">
+        <div class="ee-date">2026-12-26</div>
+        <h3><a href="https://www.electriceyerock.com/2026/12/alternative-punk-album-of-2026-teenage.html">Alternative / Punk Album of 2026: Teenage Fanclub - Do Not Dare to Dream</a></h3>
+        <p>We call these the best albums of 2026, although the notion of a definitive hierarchy in music is, of course, absurd. They&#x27;re not necessarily our favourite albums of the year, either. They&#x27;re records we&#x27;ve been particularly taken with, for all sorts of reasons, in a year that has produced an…</p>
+        <a class="ee-read" href="https://www.electriceyerock.com/2026/12/alternative-punk-album-of-2026-teenage.html">Read article →</a>
+      </div>
+    </article>
+    </div><div class="ee-entry ee-extra">
+    <article class="ee-article">
+      <a class="ee-article-image" href="https://www.electriceyerock.com/2026/12/watch-keith-richards-holiday-message.html">
+        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiBmtl_C-JdrdKe7oKNjrfpZ1PZaFapY0ZJHj9-rXkYyR5bwvLC9xpq35yLBePe2HyaoHYc3q-uFxoezPI7C62WnRjUsFTLV5bUP0j0DS-CnHqZyXbR0KAA3i1NRu1Akv2icvedOZx5PCl3v6CXKRW7qx5d1AADgu8DnKkm6ORDMaj64wpQly4lyLXVLJo/w1200-h800/Rolling%20Stones240722Hippodrome%20de%20LongchampParis_87.jpg" alt="" loading="lazy">
+      </a>
+      <div class="ee-article-body">
+        <div class="ee-date">2026-12-24</div>
+        <h3><a href="https://www.electriceyerock.com/2026/12/watch-keith-richards-holiday-message.html">Watch Keith Richards&#x27; holiday message here</a></h3>
+        <p>Keith Richards has shared a short video to wish his followers happy holidays. While it&#x27;s always nice to hear from him, his gaunt appearance seems to explain why The Rolling Stones will not be touring in the near future... if at all.Richards, who turned 83 a few days ago, is reportedly the holdout on…</p>
+        <a class="ee-read" href="https://www.electriceyerock.com/2026/12/watch-keith-richards-holiday-message.html">Read article →</a>
+      </div>
+    </article>
+    </div><div class="ee-entry ee-extra">
+    <article class="ee-article">
+      <a class="ee-article-image" href="https://www.electriceyerock.com/2026/12/skynd-revisit-thirty-year-old-cold-case.html">
+        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhn0tmeP0uVdVmAG6-vtmdVcfQ7sLmkv_1Lm9Pro1MqZzdZayHe9kstb8mMZXWKPaMh3DM57yJd3y1PVsh1mBWxabF564xYyjfGLuZtRhxl5pW3d8gAuX0YUeLtpptYYZZKbJ1v8UHeLC9EBmOgICIbYrEBRsc9q64OEn1_h70pqezzauYOPgQ2Rn3P_xE/w1200-h800/Skynd20260409La%20Machine%20du%20Moulin%20RougeParis%2018_34.JPG" alt="" loading="lazy">
+      </a>
+      <div class="ee-article-body">
+        <div class="ee-date">2026-12-23</div>
+        <h3><a href="https://www.electriceyerock.com/2026/12/skynd-revisit-thirty-year-old-cold-case.html">SKYND Revisit a Thirty-Year-Old Cold Case</a></h3>
+        <p>Thirty years after the murder of six-year-old JonBenét Ramsey, whose death in Boulder, Colorado, over Christmas 1996 remains unsolved, SKYND have released an extended version of their latest single dedicated to the case. Originally issued on November 20, “JonBenét Ramsey” adopts the perspective of…</p>
+        <a class="ee-read" href="https://www.electriceyerock.com/2026/12/skynd-revisit-thirty-year-old-cold-case.html">Read article →</a>
+      </div>
+    </article>
+    </div><div class="ee-entry ee-extra">
+    <article class="ee-article">
+      <a class="ee-article-image" href="https://www.electriceyerock.com/2026/12/la-maroquinerie-braces-for-place-to.html">
+        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjlF8JqGQi0oEa-6ryF44JClZCXXfrjSRXKr34IE7gqzlRyG_cj80-YKAxPe8kR_9bXNV5Orrhn-_I8-aNrAhdRyDlPEWaQIf967dNuAebWlH0wqYbTAHdR6qLg_vxqE4SiYOb5ofbaQzMT3EkWNH7vcoaGmZDznozPcaQxwsLufly6QSM9z0t0IzkFY8Q/w1200-h800/A%20Place%20To%20Bury%20Strangers140425TrabendoParis%2019_19.jpg" alt="" loading="lazy">
+      </a>
+      <div class="ee-article-body">
+        <div class="ee-date">2026-12-22</div>
+        <h3><a href="https://www.electriceyerock.com/2026/12/la-maroquinerie-braces-for-place-to.html">La Maroquinerie Braces for A Place To Bury Strangers</a></h3>
+        <p>New York noise rock trio A Place To Bury Strangers will return to Paris on April 22, 2027 for a show at La Maroquinerie. Led by guitarist, vocalist and Death By Audio effects pedal designer Oliver Ackermann, alongside bassist John Fedowitz and drummer Sandra Fedowitz, the band has spent more than…</p>
+        <a class="ee-read" href="https://www.electriceyerock.com/2026/12/la-maroquinerie-braces-for-place-to.html">Read article →</a>
+      </div>
+    </article>
+    </div></div>
+      <button class="ee-expand" type="button" aria-expanded="false">Show all 17 articles ↓</button>
+    </section>
+    
+    <section class="ee-section">
+      <div class="ee-section-heading">
+        <h2><a href="https://www.electriceyerock.com/p/fridays-playlist.html">Friday&#x27;s Playlists</a></h2>
+        <span>1 articles</span>
+      </div>
+      <div class="ee-article-grid"><div class="ee-entry">
+    <article class="ee-article">
+      <a class="ee-article-image" href="https://www.electriceyerock.com/2026/12/fridays-playlist-fistful-of-blue-notes.html">
+        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi9lPCcelPFwqOW8GHkWtXIVVsA1z1Ys2_H5SUyGBJsoug8izc2xq2N-XL-UmyYUsO1nvH_C0JjgSiMYYj3rKGdXMD_cJbP4R0d6Z1gFRYDfypNTMvE2eJ-Z3QT5qzUVdZX96D0eJpN4Xk2c2ilJnycKBpzlw3_g_nKb2cluy0wR9b7uVdBz8vGBdGj0SY/w1200-h800/RIPCLINT.jpg" alt="" loading="lazy">
+      </a>
+      <div class="ee-article-body">
+        <div class="ee-date">2026-12-25</div>
+        <h3><a href="https://www.electriceyerock.com/2026/12/fridays-playlist-fistful-of-blue-notes.html">Friday&#x27;s Playlist: A Fistful of Blue Notes - Clint Eastwood and Jazz</a></h3>
+        <p>This Friday&#x27;s Playlist pays tribute to Clint Eastwood through a passion that informed much of his extraordinary career: jazz. From the laconic gunslinger of Sergio Leone&#x27;s spaghetti Westerns and the uncompromising Dirty Harry to the sensitivity and moral complexity of his work as a director…</p>
+        <a class="ee-read" href="https://www.electriceyerock.com/2026/12/fridays-playlist-fistful-of-blue-notes.html">Read article →</a>
+      </div>
+    </article>
+    </div></div>
+      
+    </section>
+    
+    <section class="ee-section ee-calendar">
+      <div class="ee-section-heading">
+        <h2><a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html">Concert Calendar: newly-added shows</a></h2>
+        <span>8 concerts</span>
+      </div>
+      <p class="ee-intro">
+        Newly added concerts at selected Paris-area venues.
+      </p>
+      <ul class="ee-concert-list"><div class="ee-entry">
+    <li class="ee-concert">
+      <time datetime="2027-01-09">2027-01-09</time>
+      <div>
+        <a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-941cc8746fe6519d">Lost In Kyiv</a>
+        <small>La Maroquinerie</small>
+      </div>
+      <a class="ee-calendar-link" href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-941cc8746fe6519d">View →</a>
+    </li>
+    </div><div class="ee-entry">
+    <li class="ee-concert">
+      <time datetime="2027-02-17">2027-02-17</time>
+      <div>
+        <a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-0148aa9bfc71e1cd">Tom Browne</a>
+        <small>New Morning</small>
+      </div>
+      <a class="ee-calendar-link" href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-0148aa9bfc71e1cd">View →</a>
+    </li>
+    </div><div class="ee-entry">
+    <li class="ee-concert">
+      <time datetime="2027-04-01">2027-04-01</time>
+      <div>
+        <a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-0df6880cfb54a437">Arshid Azarine Trio</a>
+        <small>New Morning</small>
+      </div>
+      <a class="ee-calendar-link" href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-0df6880cfb54a437">View →</a>
+    </li>
+    </div><div class="ee-entry">
+    <li class="ee-concert">
+      <time datetime="2027-04-08">2027-04-08</time>
+      <div>
+        <a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-319f138a053f6439">Dora Morelenbaum</a>
+        <small>New Morning</small>
+      </div>
+      <a class="ee-calendar-link" href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-319f138a053f6439">View →</a>
+    </li>
+    </div><div class="ee-entry">
+    <li class="ee-concert">
+      <time datetime="2027-04-22">2027-04-22</time>
+      <div>
+        <a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-10d8aa7835d68084">A Place To Bury Strangers</a>
+        <small>La Maroquinerie</small>
+      </div>
+      <a class="ee-calendar-link" href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-10d8aa7835d68084">View →</a>
+    </li>
+    </div><div class="ee-entry">
+    <li class="ee-concert">
+      <time datetime="2027-04-27">2027-04-27</time>
+      <div>
+        <a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-75f205509ce54992">Nik Bärtsch</a>
+        <small>New Morning</small>
+      </div>
+      <a class="ee-calendar-link" href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-75f205509ce54992">View →</a>
+    </li>
+    </div><div class="ee-entry">
+    <li class="ee-concert">
+      <time datetime="2028-03-21">2028-03-21</time>
+      <div>
+        <a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-2e510f76a52f5621">Lynda Lemay</a>
+        <small>L&#x27;Olympia Bruno Coquatrix</small>
+      </div>
+      <a class="ee-calendar-link" href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-2e510f76a52f5621">View →</a>
+    </li>
+    </div><div class="ee-entry">
+    <li class="ee-concert">
+      <time datetime="2028-03-22">2028-03-22</time>
+      <div>
+        <a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-9f6bd4d3d55cabea">Lynda Lemay</a>
+        <small>L&#x27;Olympia Bruno Coquatrix</small>
+      </div>
+      <a class="ee-calendar-link" href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-9f6bd4d3d55cabea">View →</a>
+    </li>
+    </div></ul>
+      
+      <p class="ee-calendar-footer">
+        <a href="https://www.electriceyerock.com/p/paris-area-concert-calendar.html">
+          Explore the complete Paris Area Concert Calendar →
+        </a>
+      </p>
+    </section>
+    
+    <aside class="ee-forum">
+      <a href="https://www.electriceyerock.com/p/forums.html">
+        Join the conversation at the Electric Eye Forums →
+      </a>
+    </aside>
+    <footer class="ee-footer">
+      <p>Electric Eye - A music site with an emphasis on all things electric.</p>
+      <p><a href="https://www.electriceyerock.com/">Visit Electric Eye →</a></p>
+    </footer>
+  </main>
+  <script>
+    (function() {
+      'use strict';
+
+      var parentOrigin = 'https://www.electriceyerock.com';
+
+      function reportHeight() {
+        if (window.parent === window) return;
+
+        var wrapper = document.querySelector('.ee-wrapper');
+        if (!wrapper) return;
+
+        var height = Math.ceil(wrapper.getBoundingClientRect().height);
+
+        window.parent.postMessage({
+          type: 'electric-eye-newsletter-height',
+          height: height
+        }, parentOrigin);
+      }
+
+      document.querySelectorAll('.ee-expand').forEach(function(button) {
+        button.addEventListener('click', function() {
+          var section = button.closest('.ee-section');
+          var expanded = button.getAttribute('aria-expanded') === 'true';
+
+          section.querySelectorAll('.ee-extra').forEach(function(item) {
+            item.style.display = expanded ? 'none' : 'block';
+          });
+
+          button.setAttribute('aria-expanded', String(!expanded));
+          button.textContent = expanded ? 'Show all ↓' : 'Show fewer ↑';
+
+          reportHeight();
+        });
+      });
+
+      window.addEventListener('load', function() {
+        reportHeight();
+
+        if (window.parent !== window) {
+          window.parent.postMessage({
+            type: 'electric-eye-newsletter-ready'
+          }, parentOrigin);
+        }
+      });
+
+      if ('ResizeObserver' in window) {
+        var wrapper = document.querySelector('.ee-wrapper');
+        if (wrapper) {
+          new ResizeObserver(reportHeight).observe(wrapper);
+        }
+      }
+
+      reportHeight();
+    }());
+    </script>
+</body>
+</html>
