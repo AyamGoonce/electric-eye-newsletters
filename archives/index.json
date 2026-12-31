@@ -65,6 +65,11 @@
     ],
     "monthly": [
       {
+        "identifier": "2026-12",
+        "path": "monthly/2026-12.html",
+        "label": "December 2026"
+      },
+      {
         "identifier": "2026-11",
         "path": "monthly/2026-11.html",
         "label": "November 2026"
@@ -79,6 +84,7 @@
         "path": "monthly/2026-09.html",
         "label": "September 2026"
       }
-    ]
+    ],
+    "yearly": []
   }
 }
