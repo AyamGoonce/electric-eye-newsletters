@@ -85,6 +85,12 @@
         "label": "September 2026"
       }
     ],
-    "yearly": []
+    "yearly": [
+      {
+        "identifier": "2026",
+        "path": "yearly/2026.html",
+        "label": "2026 in Review"
+      }
+    ]
   }
 }
